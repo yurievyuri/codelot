@@ -1,0 +1,395 @@
+export default {
+  "code": "ES",
+  "name": "Español",
+  "bar": {
+    "home": "CODELOT",
+    "setup": "CONFIG",
+    "help": "AYUDA",
+    "site": "codelot.uk"
+  },
+  "win": {
+    "title": "CODELOT.EXE — UTILIDAD DE CONFIGURACIÓN v4.02"
+  },
+  "boot": [
+    "Codelot BIOS v4.02  (C) 1994-2026 Codelot",
+    "Procesador      : pareja humano/máquina @ 4.77 MHz",
+    "Test de memoria : 640K OK",
+    "Detectando discos ... C: CODELOT.SYS",
+    "Driver de ratón : instalado",
+    "Cargando CODELOT.EXE .............. hecho"
+  ],
+  "bootSkip": "Pulse cualquier tecla para omitir . . .",
+  "brand": {
+    "name": "C O D E L O T",
+    "tag": "Ingeniería de software",
+    "menu": "Menú principal"
+  },
+  "items": [
+    {
+      "id": "about",
+      "key": "A",
+      "label": "Acerca de",
+      "hint": "Cómo trabajamos y qué nos importa."
+    },
+    {
+      "id": "projects",
+      "key": "P",
+      "label": "Proyectos",
+      "hint": "Sistemas de IA, nube, aplicaciones de negocio y CRM."
+    },
+    {
+      "id": "tech",
+      "key": "T",
+      "label": "Tecnología",
+      "hint": "Primero la IA, luego la nube que la sostiene."
+    },
+    {
+      "id": "repo",
+      "key": "R",
+      "label": "Repositorios",
+      "hint": "Código abierto que publicamos en GitLab."
+    },
+    {
+      "id": "start",
+      "key": "S",
+      "label": "Iniciar proyecto",
+      "hint": "Qué enviarnos y qué ocurre después."
+    },
+    {
+      "id": "contacts",
+      "key": "C",
+      "label": "Contacto",
+      "hint": "Correo, dirección y horario."
+    },
+    {
+      "id": "exit",
+      "key": "Q",
+      "label": "Salir a DOS",
+      "hint": "Guardar la configuración y salir."
+    }
+  ],
+  "titles": {
+    "about": " ACERCA DE ",
+    "projects": " PROYECTOS — QUÉ ENTREGAMOS ",
+    "tech": " TECNOLOGÍA — IA Y PLATAFORMA ",
+    "repo": " REPOSITORIOS — CÓDIGO ABIERTO ",
+    "start": " INICIAR PROYECTO — PROCEDIMIENTO ",
+    "contacts": " CONTACTO — HABLAR CON LA OFICINA ",
+    "help": " AYUDA — CÓMO USAR EL PROGRAMA "
+  },
+  "panelBack": "Pulse ESC para volver al menú principal.",
+  "noteLabel": "NOTA:",
+  "about": {
+    "intro": "Construimos sistemas de IA como se construían las utilidades de DOS: pequeños, rápidos y honestos sobre lo que hacen. Los modelos trabajan dentro de procesos de negocio reales y nosotros operamos la nube que los sostiene.",
+    "rows": [
+      {
+        "k": "Equipo",
+        "v": "ingenieros de IA, plataforma y datos"
+      },
+      {
+        "k": "Sede",
+        "v": "Reino Unido"
+      },
+      {
+        "k": "Enfoque",
+        "v": "IA aplicada · nube · sistemas de negocio"
+      },
+      {
+        "k": "Formato",
+        "v": "alcance fijo · equipo dedicado"
+      }
+    ],
+    "note": "cada piloto de IA llega con un plan de producción. Sin demos que mueren."
+  },
+  "projects": {
+    "head": {
+      "n": "N.º",
+      "what": "QUÉ CONSTRUIMOS",
+      "platform": "PLATAFORMA"
+    },
+    "rows": [
+      {
+        "n": "01",
+        "what": "Asistentes y copilotos de IA para el equipo",
+        "p": "LLM · RAG"
+      },
+      {
+        "n": "02",
+        "what": "Agentes de IA que ejecutan procesos",
+        "p": "agentes · tools"
+      },
+      {
+        "n": "03",
+        "what": "Procesamiento de documentos y correo con IA",
+        "p": "OCR · LLM"
+      },
+      {
+        "n": "04",
+        "what": "IA en el CRM: scoring, respuestas, llamadas",
+        "p": "Bitrix24 · IA"
+      },
+      {
+        "n": "05",
+        "what": "Hospedaje privado y ajuste de modelos",
+        "p": "GPU · VPC"
+      },
+      {
+        "n": "06",
+        "what": "Pipelines de ML, evaluación y salvaguardas",
+        "p": "MLOps"
+      },
+      {
+        "n": "07",
+        "what": "Infraestructura en la nube y landing zones",
+        "p": "AWS · GCP"
+      },
+      {
+        "n": "08",
+        "what": "Migración del centro de datos a la nube",
+        "p": "AWS · GCP"
+      },
+      {
+        "n": "09",
+        "what": "Contenedores, CI/CD e infraestructura como código",
+        "p": "K8s · Terraform"
+      },
+      {
+        "n": "10",
+        "what": "Plataformas de datos, ETL e integraciones",
+        "p": "ETL · API"
+      },
+      {
+        "n": "11",
+        "what": "Plataformas web, portales y back-office",
+        "p": "web · nube"
+      },
+      {
+        "n": "12",
+        "what": "Implantación de CRM y módulos propios",
+        "p": "Bitrix24"
+      },
+      {
+        "n": "13",
+        "what": "Monitorización, soporte y SLA",
+        "p": "24/7 · guardia"
+      }
+    ],
+    "note": "la mayoría de los proyectos empiezan con un caso de uso de IA y acaban con la infraestructura que lo mantiene."
+  },
+  "tech": {
+    "groups": [
+      {
+        "title": "─ INTELIGENCIA ART. ─",
+        "lines": [
+          "[X] Integraciones de LLM",
+          "[X] RAG y búsqueda vectorial",
+          "[X] Agentes autónomos",
+          "[X] Voz y habla",
+          "[X] Visión por computador",
+          "[X] Ajuste y evaluación"
+        ]
+      },
+      {
+        "title": "─ OPERACIÓN DE IA ──",
+        "lines": [
+          "[X] Hospedaje privado de modelos",
+          "[X] Control de prompts y costes",
+          "[X] Salvaguardas y auditoría",
+          "[X] Humano en el bucle",
+          "[X] Pipelines de datos para IA",
+          "[X] Planificación de GPU"
+        ]
+      },
+      {
+        "title": "─ NUBE ─────────────",
+        "lines": [
+          "[X] Amazon Web Services",
+          "[X] Google Cloud",
+          "[X] Híbrido y on-premise",
+          "[X] Optimización de costes"
+        ]
+      },
+      {
+        "title": "─ INFRAESTRUCTURA ──",
+        "lines": [
+          "[X] Clústeres de Kubernetes",
+          "[X] Infraestructura como código",
+          "[X] Pipelines CI/CD",
+          "[X] Monitorización y alertas"
+        ]
+      },
+      {
+        "title": "─ DATOS ────────────",
+        "lines": [
+          "[X] Bases y almacenes de datos",
+          "[X] ETL y migraciones",
+          "[X] Integración de sistemas",
+          "[X] Copias y recuperación"
+        ]
+      },
+      {
+        "title": "─ SISTEMAS DE NEGOCIO",
+        "lines": [
+          "[X] CRM Bitrix24",
+          "[X] Portales y back-office",
+          "[X] Automatización de procesos",
+          "[X] Informes y paneles"
+        ]
+      }
+    ]
+  },
+  "repo": {
+    "intro": "Las piezas reutilizables de nuestro trabajo se publican como código abierto. Grupo:",
+    "head": {
+      "repo": "REPOSITORIO",
+      "state": "ESTADO"
+    },
+    "rows": [
+      {
+        "name": "agent-runtime — bucle de llamada a herramientas con salvaguardas",
+        "state": "PRONTO"
+      },
+      {
+        "name": "rag-kit — pipeline de recuperación y evaluación",
+        "state": "PRONTO"
+      },
+      {
+        "name": "bitrix-connect — cliente de API y webhooks de Bitrix24",
+        "state": "PRONTO"
+      },
+      {
+        "name": "tf-landing-zone — base de Terraform para AWS y GCP",
+        "state": "PRONTO"
+      }
+    ],
+    "note": "los repositorios se abren tras su aprobación. Si lo necesita antes, escríbanos.",
+    "link": "gitlab.com/codelot"
+  },
+  "start": {
+    "steps": [
+      {
+        "n": "1.",
+        "v": "Envíe un resumen breve: el problema, a quién afecta, el plazo."
+      },
+      {
+        "n": "2.",
+        "v": "Respondemos en un día laborable."
+      },
+      {
+        "n": "3.",
+        "v": "Sesión de alcance gratuita — 45 minutos, sin presentación."
+      },
+      {
+        "n": "4.",
+        "v": "Recibe un plan escrito: alcance, hitos, precio, riesgos."
+      },
+      {
+        "n": "5.",
+        "v": "Piloto en 2–4 semanas y luego producción con soporte."
+      }
+    ],
+    "includeTitle": "─ ÚTIL ADJUNTAR ────────────────────",
+    "include": [
+      "[X] Cómo funciona el proceso hoy",
+      "[X] Sistemas implicados (nube, CRM, bases de datos)",
+      "[X] Qué datos puede compartir y cuáles no",
+      "[ ] Una especificación cerrada — no es necesaria"
+    ],
+    "ctaBefore": "Escriba a",
+    "ctaAfter": "— con texto sencillo basta.",
+    "mail": [104,101,108,108,111,64,99,111,100,101,108,111,116,46,117,107]
+  },
+  "contacts": {
+    "rows": [
+      {
+        "k": "DIRECCIÓN",
+        "v": "Unit 4, Old Street Yard, London EC1V"
+      },
+      {
+        "k": "HORARIO",
+        "v": "Lun–Vie 09:00–18:00 GMT"
+      }
+    ],
+    "mailLabel": "CORREO",
+    "webLabel": "WEB",
+    "note": "Describa la tarea en texto sencillo. Respondemos en un día laborable.",
+    "mail": [104,101,108,108,111,64,99,111,100,101,108,111,116,46,117,107],
+    "web": "https://codelot.uk"
+  },
+  "help": {
+    "intro": "Este programa se comporta como una utilidad de configuración de DOS. Todo es accesible con el teclado y todo lo que parece pulsable lo es.",
+    "kbTitle": "─ TECLADO ──────────────────────────",
+    "kb": [
+      {
+        "k": "↑ / ↓",
+        "v": "mover la selección"
+      },
+      {
+        "k": "ENTRAR / ESPACIO",
+        "v": "abrir el elemento"
+      },
+      {
+        "k": "ESC",
+        "v": "volver al menú principal"
+      },
+      {
+        "k": "A P T R S C",
+        "v": "ir directo a las secciones"
+      },
+      {
+        "k": "F1",
+        "v": "esta pantalla de ayuda"
+      },
+      {
+        "k": "Q",
+        "v": "salir al símbolo de DOS"
+      }
+    ],
+    "mouseTitle": "─ RATÓN / TÁCTIL ───────────────────",
+    "mouse": [
+      {
+        "k": "pasar el cursor",
+        "v": "resalta un elemento"
+      },
+      {
+        "k": "clic / toque",
+        "v": "lo abre"
+      },
+      {
+        "k": "barra superior",
+        "v": "idioma y colores como menú"
+      },
+      {
+        "k": "[■] [↑] [×]",
+        "v": "ayuda · volver al menú principal"
+      },
+      {
+        "k": "barra de estado",
+        "v": "las teclas de abajo se pueden pulsar"
+      }
+    ]
+  },
+  "exit": {
+    "saved": "Configuración finalizada. Guardada en CODELOT.CFG",
+    "prompt": "C:\\CODELOT>",
+    "cmd": "CODELOT.EXE",
+    "ready": "El comando está listo — pulse ENTRAR para ejecutarlo."
+  },
+  "status": {
+    "help": "F1 Ayuda",
+    "move": "↑↓ Mover",
+    "select": "ENTRAR Abrir",
+    "back": "ESC Volver",
+    "item": "Elemento",
+    "of": "de",
+    "running": "CODELOT.EXE  640K libres",
+    "colour": "Colores:",
+    "lang": "Idioma:"
+  },
+  "palettes": {
+    "ibm": "IBM",
+    "sand": "ARENA",
+    "amber": "ÁMBAR"
+  },
+  "dir": "ltr"
+};
