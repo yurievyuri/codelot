@@ -1,5 +1,7 @@
 # Codelot — Retro DOS Setup
 
+Live at **[codelot.uk](https://codelot.uk)**.
+
 A single-page site for [Codelot](https://codelot.uk) styled as an MS-DOS setup
 utility (VGA text mode, blue screen, keyboard-driven menu). Client-rendered,
 no build step — `index.html` loads React/Babel from a CDN at runtime and
@@ -16,6 +18,11 @@ renders the UI from an embedded component script.
   scrapers of these files don't pick it up; it's reassembled at runtime.
 - `assets/` — logo, favicons (all standard sizes + `site.webmanifest`), and
   the Open Graph/Twitter card image (`assets/favicons/og-image.png`).
+
+Google Analytics (gtag.js) is wired up in `<head>`. `hello@codelot.uk` is not
+a real mailbox — DNS-level forwarding to a personal inbox is configured via
+[ForwardEmail.net](https://forwardemail.net) (MX + TXT records only, no
+account/mailbox on this domain).
 
 ## Running locally
 
