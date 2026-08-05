@@ -41,6 +41,9 @@ served from the domain root — if you fork this to a plain
 `username.github.io/repo` project page instead, change those to relative
 paths first.
 
+For DNS records, mail forwarding, analytics ID, and other infrastructure
+details, see [`OPERATIONS.md`](./OPERATIONS.md).
+
 ## License
 
 MIT, see `LICENSE`.
