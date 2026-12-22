@@ -58,15 +58,22 @@ separated for multiple aliases (e.g.
 
 ## Analytics
 
-Google Analytics 4, measurement ID `G-QS5RXSL0FG`, gtag.js loaded inline
+Google Analytics 4, measurement ID `G-T4W4QC1N2X`, gtag.js loaded inline
 near the top of `<head>` in `index.html`. No cookie-consent gate — if this
 needs GDPR consent handling later, that's not implemented.
 
+## Search engines and AI assistants
+
+- `robots.txt` allows every crawler and points to `sitemap.xml` (seven language
+  addresses with hreflang).
+- **IndexNow:** the key is public by design and served at `/0dc938f1b99c18aa636a76fdc1bf3886.txt`.
+  Once a deploy is live, run `npm run indexnow` to notify Bing, Yandex and others.
+  Google does not support IndexNow; submit the sitemap in Search Console.
+- **Language:** the address decides it. A choice made on the site is saved in the
+  `codelot.lang` cookie, and `/` sends returning visitors to that language.
+
 ## Known caveats
 
-- No `robots.txt` or `sitemap.xml`. Not required (single page, `meta
-  robots: index,follow` already present) but standard practice if this
-  grows.
 - No `Strict-Transport-Security` header — GitHub Pages doesn't set one and
   it isn't configurable without a proxy (e.g. Cloudflare) in front.
 - GA's `/g/collect` beacons returned `503` when checked from an automated

@@ -102,6 +102,48 @@ export default {
     "note": "jeder KI-Pilot kommt mit einem Plan für den Produktivbetrieb. Keine Demos für die Schublade."
   },
   "projects": {
+    live: {
+      title: "LAUFENDE PROJEKTE",
+      rows: [
+        {
+          id: "sport-adviser", name: "Sport Adviser", url: "https://sportadviser.co.uk/", web: "sportadviser.co.uk", p: "Laravel · MCP · LLM",
+          what: "Garmin-MCP-Server für KI-Assistenten",
+          kind: "Eigenes Produkt",
+          intro: "Sport Adviser ist ein MCP-Server, der Garmin-Daten mit ChatGPT, Claude, Gemini und anderen KI-Assistenten verbindet. Sportler und Trainer fragen nach Trainings, Schlaf und Erholung und senden neue Trainings an die Uhr.",
+          points: [
+            "Von Grund auf entwickelter MCP-Server: rund 70 Tools mit Zugriffskontrolle und versioniertem Vertrag, Trainermodus nur mit Einwilligung.",
+            "Modell-Routing mit Ausweichanbietern, einem Modell je Aufgabe, Budgets, eigenen Schlüsseln der Nutzer und bereinigtem Aufrufprotokoll.",
+            "Trainingsauswertungen werden von einem zweiten Modell bewertet, Trainingshypothesen an den eigenen Daten des Sportlers geprüft.",
+            "Trainings werden im Garmin-Format erzeugt und erst nach Bestätigung des Sportlers an das Gerät gesendet.",
+            "Rund 16.000 automatisierte Tests, Mutationstests und ein Live-Lauf vor jedem Release.",
+          ],
+        },
+        {
+          id: "novella", name: "Novella", url: "https://novella.observer/", web: "novella.observer", p: "Laravel · pgvector · AI",
+          what: "Plattform zur Beobachtung der EU-Gesetzgebung",
+          kind: "Eigenes Produkt, seit September 2026",
+          intro: "Novella verfolgt die Gesetze der EU-Länder und die Umsetzung der EU-Richtlinien in ihnen. Es bewahrt jede Fassung eines Dokuments auf, übersetzt sie und zeigt, was sich geändert hat. Gemacht für Compliance-Fachleute, Juristen und Unternehmen, die in mehreren EU-Ländern tätig sind.",
+          points: [
+            "KI in der Dokumentenverarbeitung: Übersetzung, semantische Suche und Verknüpfungen zwischen Dokumenten, von KI mit zitierten Belegen geprüft.",
+            "Vom ersten Commit bis zum Produktivbetrieb in 3 Monaten, mit Laravel 13, PostgreSQL mit pgvector und Filament.",
+            "Architekturgrenzen werden durch automatisierte Tests gesichert, nicht durch Absprachen.",
+            "Unit-, Property-based-, Mutations-, Integrations- und Vertragstests, nach Risikozonen ausgewählt.",
+          ],
+        },
+        {
+          id: "specchietto", name: "Specchietto.store", url: "https://specchietto.store/", web: "specchietto.store", p: "Laravel · Stripe · Twilio",
+          what: "Shop für Autospiegel mit KI-Assistent in WhatsApp",
+          kind: "Entwickelt für Tutto Per Quattro, Turin, September bis November 2026",
+          intro: "Specchietto.store verkauft Autospiegel, Spiegelgläser und Abdeckungen in ganz Italien. Im WhatsApp-Verkaufskanal arbeitet ein KI-Assistent, der das Auto anhand des Kennzeichens oder eines Fotos des Fahrzeugscheins erkennt, den passenden Spiegel findet, die Bestellung anlegt und einen Zahlungslink sendet.",
+          points: [
+            "Gemeinsamer WhatsApp-Posteingang (Twilio) für Mitarbeiter, mit Kundenkarte und Bestelleditor; komplexe Fälle übernimmt ein Mensch.",
+            "Zuordnung von Teilen zu Fahrzeugen, mit LLMs für rund 7.700 Teile gewonnen; KI-Vorschläge werden von Menschen geprüft.",
+            "Shop mit 10.000 Seiten in drei Sprachen, mit serverseitigem Rendering, schema.org-Daten, llms.txt und Google-Merchant-Center-Feed.",
+            "Stripe-Checkout, Versandtarife, Click & Collect sowie italienische und EU-Vorgaben.",
+          ],
+        },
+      ],
+    },
     "head": {
       "n": "Nr.",
       "what": "WAS WIR BAUEN",
@@ -391,5 +433,23 @@ export default {
     "sand": "SAND",
     "amber": "AMBER"
   },
-  "dir": "ltr"
+  "dir": "ltr",
+  // Readable page only (scripts/build-pages.mjs). Answers to the questions are assembled from the texts above.
+  page: {
+    ai: "Künstliche Intelligenz",
+    faq: "Fragen und Antworten",
+    langs: "Sprachen",
+    updated: "Aktualisiert",
+    questions: [
+      "Was macht Codelot?",
+      "Welche Leistungen bietet Codelot an?",
+      "Welche Produkte hat Codelot entwickelt?",
+      "Mit welchen Cloud- und Infrastrukturtechnologien arbeitet Codelot?",
+      "Welche Formen der Zusammenarbeit bietet Codelot an?",
+      "Wie beginnt ein Projekt mit Codelot?",
+      "Ist das erste Gespräch kostenlos?",
+      "Wie lange dauert ein KI-Pilot?",
+      "Wo ist das Büro von Codelot und wann ist es geöffnet?",
+    ],
+  },
 };

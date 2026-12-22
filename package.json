@@ -1,0 +1,11 @@
+{
+  "name": "codelot-uk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Codelot website: DOS setup screen with readable pages in seven languages",
+  "scripts": {
+    "pages": "node scripts/build-pages.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  }
+}

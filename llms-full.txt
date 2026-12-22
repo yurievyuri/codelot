@@ -1,0 +1,199 @@
+# Codelot
+
+> AI systems, cloud infrastructure, business apps and CRM. Every AI pilot ships with a plan for production. No demos that die.
+
+We build AI systems the way DOS utilities were built: small, fast, and honest about what they do. Models go to work inside real business processes, and we run the cloud underneath them.
+
+Source: https://codelot.uk/ · Updated: 2026-12-22
+
+## Key facts
+
+- Team: AI, platform and data engineers
+- Based in: United Kingdom
+- Focus: applied AI · cloud · business systems
+- Engagement: fixed-scope builds · retained squads
+- Address: Unit 4, Old Street Yard, London EC1V
+- Hours: Mon–Fri 09:00–18:00 GMT
+
+## Live projects
+
+### Sport Adviser: Garmin MCP server for AI assistants
+
+https://sportadviser.co.uk/
+Own product. Stack: Laravel · MCP · LLM.
+
+Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gemini and other AI assistants. Athletes and coaches ask about workouts, sleep and recovery, and send new workouts to the watch.
+
+- MCP server built from scratch: about 70 tools behind access control and a versioned contract, with a consent-scoped coach mode.
+- Model-routing layer with provider failover, a model per task, budgets, bring-your-own-key and a redacted call log.
+- Session reviews scored by a second model, and training hypotheses checked against the athlete's own data.
+- Workouts generated in Garmin's format and pushed to the device only after the athlete confirms.
+- About 16,000 automated tests, mutation testing and a live run before every release.
+
+### Novella: EU legislation monitoring platform
+
+https://novella.observer/
+Own product, since September 2026. Stack: Laravel · pgvector · AI.
+
+Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.
+
+- AI in the document pipeline: translation, semantic search, and links between documents checked by AI with quoted evidence.
+- From first commit to working production in 3 months, on Laravel 13, PostgreSQL with pgvector and Filament.
+- Architecture boundaries enforced by automated tests rather than agreements.
+- Unit, property-based, mutation, integration and contract tests chosen by risk zone.
+
+### Specchietto.store: Car mirror store with a WhatsApp AI assistant
+
+https://specchietto.store/
+Built for Tutto Per Quattro, Turin, September to November 2026. Stack: Laravel · Stripe · Twilio.
+
+Specchietto.store sells car mirrors, mirror glass and covers across Italy. Its WhatsApp sales channel uses an AI assistant that identifies the car from a plate number or a photo of the registration document, matches the mirror, creates the order and sends a payment link.
+
+- Unified WhatsApp inbox (Twilio) for operators, with a customer card and an order builder; complex cases go to a person.
+- Part-to-vehicle matching data extracted with LLMs for about 7,700 parts, with human review of AI suggestions.
+- 10,000-page store in three languages with server-side rendering, schema.org data, llms.txt and a Google Merchant Center feed.
+- Stripe checkout, shipping rates, click-and-collect and Italian and EU compliance.
+
+## Services
+
+- AI assistants and copilots for staff (LLM · RAG)
+- AI agents that run business workflows (agents · tools)
+- Document and email processing with AI (OCR · LLM)
+- AI inside CRM: scoring, replies, calls (Bitrix24 · AI)
+- Private model hosting and fine-tuning (GPU · VPC)
+- ML pipelines, evaluation and guardrails (MLOps)
+- Cloud infrastructure and landing zones (AWS · GCP)
+- Migration from on-premise to cloud (AWS · GCP)
+- Containers, CI/CD and IaC pipelines (K8s · Terraform)
+- Data platforms, ETL and integrations (ETL · API)
+- Web platforms, portals and back-office (web · cloud)
+- CRM deployment and custom modules (Bitrix24)
+- Monitoring, support and SLA cover (24/7 · on-call)
+
+Most engagements now start with an AI use case and end with the infrastructure that keeps it running.
+
+## Technology
+
+### ARTIFICIAL INTELLIGENCE
+
+- LLM integrations
+- RAG & vector search
+- Autonomous agents
+- Voice & speech
+- Computer vision
+- Fine-tuning & evals
+
+### AI OPERATIONS
+
+- Private model hosting
+- Prompt & cost control
+- Guardrails & audit
+- Human-in-the-loop
+- Data pipelines for AI
+- GPU capacity planning
+
+### CLOUD
+
+- Amazon Web Services
+- Google Cloud
+- Hybrid & on-premise
+- Cost optimisation
+
+### INFRASTRUCTURE
+
+- Kubernetes clusters
+- Infrastructure as code
+- CI/CD pipelines
+- Monitoring & alerting
+
+### DATA
+
+- Databases & warehouses
+- ETL and migrations
+- System integrations
+- Backup & recovery
+
+### BUSINESS SYSTEMS
+
+- Bitrix24 CRM
+- Portals & back-office
+- Workflow automation
+- Reporting dashboards
+
+## Open source
+
+Reusable pieces of our work are published as open source. Group: https://gitlab.com/codelot
+
+- agent-runtime — tool-calling loop with guardrails (soon)
+- rag-kit — retrieval pipeline and evaluation harness (soon)
+- bitrix-connect — Bitrix24 API client and webhooks (soon)
+- tf-landing-zone — Terraform baseline for AWS and GCP (soon)
+
+Repositories go public once they are cleared for release. Ask if you need one earlier.
+
+## How a project starts
+
+1. Send a short brief: the problem, who it affects, any deadline.
+2. We reply within one working day with questions or a call slot.
+3. Free scoping session — 45 minutes, no deck required.
+4. You get a written plan: scope, milestones, price, risks.
+5. Pilot in 2–4 weeks, then production with support in place.
+
+Useful to include:
+
+- What the process looks like today
+- Systems involved (cloud, CRM, databases)
+- Data you can share, and what you cannot
+- A finished specification — not required
+
+## Questions and answers
+
+### What does Codelot do?
+
+We build AI systems the way DOS utilities were built: small, fast, and honest about what they do. Models go to work inside real business processes, and we run the cloud underneath them.
+
+### What services does Codelot provide?
+
+AI assistants and copilots for staff; AI agents that run business workflows; document and email processing with AI; AI inside CRM: scoring, replies, calls; private model hosting and fine-tuning; ML pipelines, evaluation and guardrails; cloud infrastructure and landing zones; migration from on-premise to cloud; containers, CI/CD and IaC pipelines; data platforms, ETL and integrations; web platforms, portals and back-office; CRM deployment and custom modules; monitoring, support and SLA cover.
+
+### Which products has Codelot built?
+
+Sport Adviser: Garmin MCP server for AI assistants; Novella: EU legislation monitoring platform; Specchietto.store: Car mirror store with a WhatsApp AI assistant.
+
+### Which cloud and infrastructure technologies does Codelot work with?
+
+Amazon Web Services; Google Cloud; hybrid & on-premise; cost optimisation; Kubernetes clusters; infrastructure as code; CI/CD pipelines; monitoring & alerting.
+
+### What engagement formats does Codelot offer?
+
+Fixed-scope builds, retained squads.
+
+### How does a project with Codelot start?
+
+Send a short brief: the problem, who it affects, any deadline. We reply within one working day with questions or a call slot. Free scoping session — 45 minutes, no deck required. You get a written plan: scope, milestones, price, risks.
+
+### Is the first meeting free?
+
+Free scoping session — 45 minutes, no deck required.
+
+### How long does an AI pilot take?
+
+Pilot in 2–4 weeks, then production with support in place.
+
+### Where is the Codelot office and when is it open?
+
+Unit 4, Old Street Yard, London EC1V. Mon–Fri 09:00–18:00 GMT.
+
+## Contact
+
+Send a brief in plain text. We reply within one working day. The e-mail address is shown in the Contacts section of https://codelot.uk/ (it needs JavaScript).
+
+## Other languages
+
+- [English](https://codelot.uk/): AI systems, cloud infrastructure, business apps and CRM.
+- [Русский](https://codelot.uk/ru/): AI-системы, облака, бизнес-приложения и CRM.
+- [Deutsch](https://codelot.uk/de/): KI-Systeme, Cloud, Geschäftsanwendungen und CRM.
+- [Français](https://codelot.uk/fr/): Systèmes IA, cloud, applications métier et CRM.
+- [Español](https://codelot.uk/es/): Sistemas de IA, nube, aplicaciones de negocio y CRM.
+- [Italiano](https://codelot.uk/it/): Sistemi IA, cloud, applicazioni aziendali e CRM.
+- [Português](https://codelot.uk/pt/): Sistemas de IA, nuvem, aplicações de negócio e CRM.

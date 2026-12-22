@@ -45,6 +45,48 @@ export default {
     note: "every AI pilot ships with a plan for production. No demos that die.",
   },
   projects: {
+    live: {
+      title: "LIVE PROJECTS",
+      rows: [
+        {
+          id: "sport-adviser", name: "Sport Adviser", url: "https://sportadviser.co.uk/", web: "sportadviser.co.uk", p: "Laravel · MCP · LLM",
+          what: "Garmin MCP server for AI assistants",
+          kind: "Own product",
+          intro: "Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gemini and other AI assistants. Athletes and coaches ask about workouts, sleep and recovery, and send new workouts to the watch.",
+          points: [
+            "MCP server built from scratch: about 70 tools behind access control and a versioned contract, with a consent-scoped coach mode.",
+            "Model-routing layer with provider failover, a model per task, budgets, bring-your-own-key and a redacted call log.",
+            "Session reviews scored by a second model, and training hypotheses checked against the athlete's own data.",
+            "Workouts generated in Garmin's format and pushed to the device only after the athlete confirms.",
+            "About 16,000 automated tests, mutation testing and a live run before every release.",
+          ],
+        },
+        {
+          id: "novella", name: "Novella", url: "https://novella.observer/", web: "novella.observer", p: "Laravel · pgvector · AI",
+          what: "EU legislation monitoring platform",
+          kind: "Own product, since September 2026",
+          intro: "Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.",
+          points: [
+            "AI in the document pipeline: translation, semantic search, and links between documents checked by AI with quoted evidence.",
+            "From first commit to working production in 3 months, on Laravel 13, PostgreSQL with pgvector and Filament.",
+            "Architecture boundaries enforced by automated tests rather than agreements.",
+            "Unit, property-based, mutation, integration and contract tests chosen by risk zone.",
+          ],
+        },
+        {
+          id: "specchietto", name: "Specchietto.store", url: "https://specchietto.store/", web: "specchietto.store", p: "Laravel · Stripe · Twilio",
+          what: "Car mirror store with a WhatsApp AI assistant",
+          kind: "Built for Tutto Per Quattro, Turin, September to November 2026",
+          intro: "Specchietto.store sells car mirrors, mirror glass and covers across Italy. Its WhatsApp sales channel uses an AI assistant that identifies the car from a plate number or a photo of the registration document, matches the mirror, creates the order and sends a payment link.",
+          points: [
+            "Unified WhatsApp inbox (Twilio) for operators, with a customer card and an order builder; complex cases go to a person.",
+            "Part-to-vehicle matching data extracted with LLMs for about 7,700 parts, with human review of AI suggestions.",
+            "10,000-page store in three languages with server-side rendering, schema.org data, llms.txt and a Google Merchant Center feed.",
+            "Stripe checkout, shipping rates, click-and-collect and Italian and EU compliance.",
+          ],
+        },
+      ],
+    },
     head: { n: "№", what: "WHAT WE BUILD", platform: "PLATFORM" },
     rows: [
       { n: "01", what: "AI assistants and copilots for staff", p: "LLM · RAG" },
@@ -142,4 +184,22 @@ export default {
     colour: "Colours:", lang: "Lang:",
   },
   palettes: { ibm: "IBM", sand: "SAND", amber: "AMBER" },
+  // Readable page only (scripts/build-pages.mjs). Answers to the questions are assembled from the texts above.
+  page: {
+    ai: "Artificial intelligence",
+    faq: "Questions and answers",
+    langs: "Languages",
+    updated: "Updated",
+    questions: [
+      "What does Codelot do?",
+      "What services does Codelot provide?",
+      "Which products has Codelot built?",
+      "Which cloud and infrastructure technologies does Codelot work with?",
+      "What engagement formats does Codelot offer?",
+      "How does a project with Codelot start?",
+      "Is the first meeting free?",
+      "How long does an AI pilot take?",
+      "Where is the Codelot office and when is it open?",
+    ],
+  },
 };

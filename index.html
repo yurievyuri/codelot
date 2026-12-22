@@ -4,22 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+<!-- The address decides the language. A choice made on the site is remembered, and the
+     home page sends a returning visitor to it. Crawlers have no saved choice: no redirect. -->
+<script>
+(function () {
+  var K = "codelot.lang", page = document.documentElement.lang, saved = null;
+  try {
+    if (document.referrer.indexOf(location.origin + "/") === 0) {
+      document.cookie = K + "=" + page + ";path=/;max-age=31536000;samesite=lax";
+      localStorage.setItem(K, page);
+      return;
+    }
+    var m = document.cookie.match(/(?:^|; )codelot\.lang=([^;]*)/);
+    saved = m ? m[1] : localStorage.getItem(K);
+  } catch (e) {}
+  if (page === "en" && /^(ru|de|fr|es|it|pt)$/.test(saved)) location.replace("/" + saved + "/" + location.search + location.hash);
+})();
+</script>
+
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QS5RXSL0FG"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T4W4QC1N2X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-QS5RXSL0FG');
+  gtag('config', 'G-T4W4QC1N2X');
 </script>
 
-<title>Codelot — AI Systems &amp; Cloud Infrastructure</title>
-<meta name="description" content="Codelot builds AI systems, cloud infrastructure, business applications and CRM — from LLM agents and RAG to Kubernetes, Terraform and Bitrix24. Based in the UK." />
-<meta name="keywords" content="Codelot, AI systems, AI agents, RAG, LLM integration, cloud infrastructure, AWS, Google Cloud, Kubernetes, Terraform, Bitrix24, CRM, software engineering" />
+<!-- gen:head -->
+<title>Codelot: AI systems, cloud infrastructure, business apps and CRM</title>
+<meta name="description" content="AI systems, cloud infrastructure, business apps and CRM. Every AI pilot ships with a plan for production. No demos that die." />
 <meta name="author" content="Codelot" />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <link rel="canonical" href="https://codelot.uk/" />
+<link rel="alternate" hreflang="en" href="https://codelot.uk/" />
+<link rel="alternate" hreflang="ru" href="https://codelot.uk/ru/" />
+<link rel="alternate" hreflang="de" href="https://codelot.uk/de/" />
+<link rel="alternate" hreflang="fr" href="https://codelot.uk/fr/" />
+<link rel="alternate" hreflang="es" href="https://codelot.uk/es/" />
+<link rel="alternate" hreflang="it" href="https://codelot.uk/it/" />
+<link rel="alternate" hreflang="pt" href="https://codelot.uk/pt/" />
+<link rel="alternate" hreflang="x-default" href="https://codelot.uk/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Codelot" />
+<meta property="og:title" content="Codelot: AI systems, cloud infrastructure, business apps and CRM" />
+<meta property="og:description" content="AI systems, cloud infrastructure, business apps and CRM. Every AI pilot ships with a plan for production. No demos that die." />
+<meta property="og:url" content="https://codelot.uk/" />
+<meta property="og:image" content="https://codelot.uk/assets/favicons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Codelot: AI systems, cloud infrastructure, business apps and CRM" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Codelot: AI systems, cloud infrastructure, business apps and CRM" />
+<meta name="twitter:description" content="AI systems, cloud infrastructure, business apps and CRM. Every AI pilot ships with a plan for production. No demos that die." />
+<meta name="twitter:image" content="https://codelot.uk/assets/favicons/og-image.png" />
+<meta name="twitter:image:alt" content="Codelot: AI systems, cloud infrastructure, business apps and CRM" />
+<!-- /gen:head -->
 
 <!-- Favicons -->
 <link rel="icon" href="/assets/favicons/favicon.ico" sizes="any" />
@@ -34,54 +82,301 @@
 <meta name="msapplication-TileColor" content="#0000a8" />
 <meta name="msapplication-TileImage" content="/assets/favicons/android-chrome-192x192.png" />
 
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Codelot" />
-<meta property="og:title" content="Codelot — AI Systems &amp; Cloud Infrastructure" />
-<meta property="og:description" content="AI systems, cloud infrastructure, business applications and CRM. Every AI pilot ships with a plan for production." />
-<meta property="og:url" content="https://codelot.uk/" />
-<meta property="og:image" content="https://codelot.uk/assets/favicons/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Codelot — AI systems and cloud infrastructure" />
-<meta property="og:locale" content="en_GB" />
-<meta property="og:locale:alternate" content="ru_RU" />
-<meta property="og:locale:alternate" content="de_DE" />
-<meta property="og:locale:alternate" content="fr_FR" />
-<meta property="og:locale:alternate" content="es_ES" />
-<meta property="og:locale:alternate" content="it_IT" />
-<meta property="og:locale:alternate" content="pt_PT" />
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Codelot — AI Systems &amp; Cloud Infrastructure" />
-<meta name="twitter:description" content="AI systems, cloud infrastructure, business applications and CRM. Every AI pilot ships with a plan for production." />
-<meta name="twitter:image" content="https://codelot.uk/assets/favicons/og-image.png" />
-<meta name="twitter:image:alt" content="Codelot — AI systems and cloud infrastructure" />
-
 <!-- Structured data. `email` is filled in at runtime (see script below) so plain-text
      scrapers of this static file never see the address, while JS-executing crawlers
      (e.g. Googlebot) still get it for the Organization schema. -->
+<!-- gen:ld -->
 <script type="application/ld+json" id="org-jsonld">
 {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Codelot",
-  "url": "https://codelot.uk/",
-  "logo": "https://codelot.uk/assets/codelot-logo.png",
-  "description": "AI systems, cloud infrastructure, business applications and CRM.",
-  "address": {
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://codelot.uk/#org",
+   "name": "Codelot",
+   "url": "https://codelot.uk/",
+   "logo": "https://codelot.uk/assets/codelot-logo.png",
+   "description": "We build AI systems the way DOS utilities were built: small, fast, and honest about what they do. Models go to work inside real business processes, and we run the cloud underneath them.",
+   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Unit 4, Old Street Yard",
     "addressLocality": "London",
     "postalCode": "EC1V",
     "addressCountry": "GB"
-  },
-  "sameAs": [
+   },
+   "sameAs": [
     "https://gitlab.com/codelot"
-  ]
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://codelot.uk/#website",
+   "url": "https://codelot.uk/",
+   "name": "Codelot",
+   "inLanguage": [
+    "en",
+    "ru",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "pt"
+   ],
+   "publisher": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://codelot.uk/#page",
+   "url": "https://codelot.uk/",
+   "name": "Codelot: AI systems, cloud infrastructure, business apps and CRM",
+   "description": "AI systems, cloud infrastructure, business apps and CRM. Every AI pilot ships with a plan for production. No demos that die.",
+   "inLanguage": "en",
+   "dateModified": "2026-12-22",
+   "isPartOf": {
+    "@id": "https://codelot.uk/#website"
+   },
+   "about": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-01",
+   "name": "AI assistants and copilots for staff",
+   "category": "LLM · RAG",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-02",
+   "name": "AI agents that run business workflows",
+   "category": "agents · tools",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-03",
+   "name": "Document and email processing with AI",
+   "category": "OCR · LLM",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-04",
+   "name": "AI inside CRM: scoring, replies, calls",
+   "category": "Bitrix24 · AI",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-05",
+   "name": "Private model hosting and fine-tuning",
+   "category": "GPU · VPC",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-06",
+   "name": "ML pipelines, evaluation and guardrails",
+   "category": "MLOps",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-07",
+   "name": "Cloud infrastructure and landing zones",
+   "category": "AWS · GCP",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-08",
+   "name": "Migration from on-premise to cloud",
+   "category": "AWS · GCP",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-09",
+   "name": "Containers, CI/CD and IaC pipelines",
+   "category": "K8s · Terraform",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-10",
+   "name": "Data platforms, ETL and integrations",
+   "category": "ETL · API",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-11",
+   "name": "Web platforms, portals and back-office",
+   "category": "web · cloud",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-12",
+   "name": "CRM deployment and custom modules",
+   "category": "Bitrix24",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://codelot.uk/#service-13",
+   "name": "Monitoring, support and SLA cover",
+   "category": "24/7 · on-call",
+   "provider": {
+    "@id": "https://codelot.uk/#org"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://codelot.uk/#sport-adviser",
+   "name": "Sport Adviser",
+   "url": "https://sportadviser.co.uk/",
+   "description": "Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gemini and other AI assistants. Athletes and coaches ask about workouts, sleep and recovery, and send new workouts to the watch.",
+   "creator": {
+    "@id": "https://codelot.uk/#org"
+   },
+   "keywords": "Laravel, MCP, LLM"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://codelot.uk/#novella",
+   "name": "Novella",
+   "url": "https://novella.observer/",
+   "description": "Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.",
+   "creator": {
+    "@id": "https://codelot.uk/#org"
+   },
+   "keywords": "Laravel, pgvector, AI"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://codelot.uk/#specchietto",
+   "name": "Specchietto.store",
+   "url": "https://specchietto.store/",
+   "description": "Specchietto.store sells car mirrors, mirror glass and covers across Italy. Its WhatsApp sales channel uses an AI assistant that identifies the car from a plate number or a photo of the registration document, matches the mirror, creates the order and sends a payment link.",
+   "creator": {
+    "@id": "https://codelot.uk/#org"
+   },
+   "keywords": "Laravel, Stripe, Twilio"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://codelot.uk/#faq",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://codelot.uk/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does Codelot do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We build AI systems the way DOS utilities were built: small, fast, and honest about what they do. Models go to work inside real business processes, and we run the cloud underneath them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What services does Codelot provide?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AI assistants and copilots for staff; AI agents that run business workflows; document and email processing with AI; AI inside CRM: scoring, replies, calls; private model hosting and fine-tuning; ML pipelines, evaluation and guardrails; cloud infrastructure and landing zones; migration from on-premise to cloud; containers, CI/CD and IaC pipelines; data platforms, ETL and integrations; web platforms, portals and back-office; CRM deployment and custom modules; monitoring, support and SLA cover."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which products has Codelot built?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sport Adviser: Garmin MCP server for AI assistants; Novella: EU legislation monitoring platform; Specchietto.store: Car mirror store with a WhatsApp AI assistant."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which cloud and infrastructure technologies does Codelot work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Amazon Web Services; Google Cloud; hybrid & on-premise; cost optimisation; Kubernetes clusters; infrastructure as code; CI/CD pipelines; monitoring & alerting."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What engagement formats does Codelot offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fixed-scope builds, retained squads."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does a project with Codelot start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Send a short brief: the problem, who it affects, any deadline. We reply within one working day with questions or a call slot. Free scoping session — 45 minutes, no deck required. You get a written plan: scope, milestones, price, risks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the first meeting free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Free scoping session — 45 minutes, no deck required."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does an AI pilot take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pilot in 2–4 weeks, then production with support in place."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is the Codelot office and when is it open?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Unit 4, Old Street Yard, London EC1V. Mon–Fri 09:00–18:00 GMT."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
+<!-- /gen:ld -->
 <script>
 (function () {
   var el = document.getElementById("org-jsonld");
@@ -89,15 +384,18 @@
   var addr = String.fromCharCode(104,101,108,108,111,64,99,111,100,101,108,111,116,46,117,107);
   try {
     var data = JSON.parse(el.textContent);
-    data.email = addr;
+    data["@graph"].forEach(function (n) { if (n["@type"] === "Organization") n.email = addr; });
     el.textContent = JSON.stringify(data);
   } catch (e) {}
 })();
 </script>
 
-<script src="./support.js"></script>
+<link rel="stylesheet" href="/doc.css" />
+<noscript><style>#dos{display:none}</style></noscript>
+<script src="/support.js"></script>
 </head>
 <body>
+<div id="dos">
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
@@ -105,7 +403,7 @@
 @font-face{font-family:PxPlus IBM VGA8;src:url(https://db.onlinewebfonts.com/t/0bae535590ffdc6ffb2cfa45b8fb2ae3.woff2) format("woff2"),url(https://db.onlinewebfonts.com/t/0bae535590ffdc6ffb2cfa45b8fb2ae3.woff) format("woff"),url(https://db.onlinewebfonts.com/t/0bae535590ffdc6ffb2cfa45b8fb2ae3.ttf) format("truetype");font-display:swap}:root{--desk:#0000a8;--desk2:#2a2ac4;--win:#a8a8a8;--win-lo:#7a7a7a;--win-hi:#e0e0e0;--ink:#000000;--dim:#545454;--bar:#00a8a8;--bar-ink:#000040;--sel:#000080;--sel-ink:#ffffff;--acc:#a80000;--ok:#005400}html,body{margin:0;padding:0;background:var(--desk)}*{box-sizing:border-box}::selection{background:#000;color:#000040}a{color:var(--acc);text-decoration:none}a:hover{color:var(--ink);background:var(--win-hi)}#dosbody{scrollbar-width:thin;scrollbar-color:var(--win-hi) var(--win-lo)}#dosbody::-webkit-scrollbar{width:14px}#dosbody::-webkit-scrollbar-track{background:var(--win-lo)}#dosbody::-webkit-scrollbar-thumb{background:var(--win-hi);border:1px solid var(--dim)}@media(max-width:560px){#topsite{display:none}}@keyframes dosblink{0%,49%{opacity:1}50%,to{opacity:0}}@media(pointer:coarse){[style*="cursor:pointer"]{padding-top:.5em!important;padding-bottom:.5em!important}}@media(prefers-reduced-motion:reduce){[style*="animation:dosblink"]{animation:none!important;opacity:1!important}}
 </style>
 </helmet>
-<div style="height:100vh;height:100dvh;background:var(--desk, #0000a8);color:var(--ink, #000000);font-family:'PxPlus IBM VGA8','VT323',ui-monospace,monospace;font-size:clamp(14px,2.2vw,18px);line-height:1.35;letter-spacing:0;display:flex;flex-direction:column;position:relative;overflow:hidden;">
+<div style="height:100%;background:var(--desk, #0000a8);color:var(--ink, #000000);font-family:'PxPlus IBM VGA8','VT323',ui-monospace,monospace;font-size:clamp(14px,2.2vw,18px);line-height:1.35;letter-spacing:0;display:flex;flex-direction:column;position:relative;overflow:hidden;">
 
   <pre aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;color:var(--desk2, #2a2ac4);font-family:'PxPlus IBM VGA8','VT323',monospace;font-size:min(4.2vh,3vw);line-height:1;pointer-events:none;user-select:none;white-space:pre;">
   ██████████████    ██████    ██████████████
@@ -232,6 +530,14 @@
 
               <sc-if value="{{ showProjects }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:.55em;">
+                  <div style="border-bottom:1px solid var(--dim, #545454);color:var(--dim, #545454);">{{ t.projects.live.title }}</div>
+                  <sc-for list="{{ t.projects.live.rows }}" as="row" hint-placeholder-count="3">
+                    <div style="margin-bottom:.5em;">
+                      <div><a href="{{ row.url }}" target="_blank" rel="noopener">{{ row.name }}</a> — {{ row.what }}</div>
+                      <div>{{ row.intro }}</div>
+                      <div style="color:var(--dim, #545454);">{{ row.p }}</div>
+                    </div>
+                  </sc-for>
                   <div style="display:grid;grid-template-columns:1.5em 1fr 9em;gap:.15em .8em;border-bottom:1px solid var(--dim, #545454);color:var(--dim, #545454);">
                     <span>{{ t.projects.head.n }}</span><span>{{ t.projects.head.what }}</span><span>{{ t.projects.head.platform }}</span>
                   </div>
@@ -354,11 +660,204 @@
     <span onClick="{{ enterSel }}" style="cursor:pointer;padding:0 .3em;" style-hover="background:var(--sel, #000080);color:var(--sel-ink, #ffffff);">{{ t.status.select }}</span>
     <span onClick="{{ escBack }}" style="cursor:pointer;padding:0 .3em;" style-hover="background:var(--sel, #000080);color:var(--sel-ink, #ffffff);">{{ t.status.back }}</span>
     <span style="margin-left:auto;">{{ statusRight }}</span>
+    <a href="#doc" title="{{ docTitle }}" aria-label="{{ docTitle }}" style="padding:0 .3em;color:var(--bar-ink, #000040);cursor:pointer;" style-hover="background:var(--sel, #000080);color:var(--sel-ink, #ffffff);">▼</a>
   </div>
 </div>
 </x-dc>
+</div>
 <script type="text/x-dc" data-dc-script data-props="{&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ibm&quot;,&quot;sand&quot;,&quot;amber&quot;],&quot;default&quot;:&quot;ibm&quot;,&quot;tsType&quot;:&quot;'ibm'|'sand'|'amber'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ru&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en'|'ru'&quot;},&quot;bootSequence&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;numberedItems&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
-var L=Object.defineProperty;var M=(i,a,t)=>a in i?L(i,a,{enumerable:!0,configurable:!0,writable:!0,value:t}):i[a]=t;var k=(i,a,t)=>M(i,typeof a!="symbol"?a+"":a,t);const LANGS=["en","ru","de","fr","es","it","pt"],PALETTE_ORDER=["ibm","sand","amber"],PALETTES={ibm:{desk:"#0000a8",desk2:"#2a2ac4",win:"#a8a8a8",winLo:"#7a7a7a",winHi:"#e0e0e0",ink:"#000000",dim:"#545454",bar:"#00a8a8",barInk:"#000040",sel:"#000080",selInk:"#ffffff",acc:"#a80000",ok:"#005400"},sand:{desk:"#5c4b32",desk2:"#7d6845",win:"#d6c49c",winLo:"#b8a37a",winHi:"#efe2c0",ink:"#2a2013",dim:"#6d5b3d",bar:"#8a7350",barInk:"#f6ecd2",sel:"#2a2013",selInk:"#f6ecd2",acc:"#8c2f1a",ok:"#3d5c2a"},amber:{desk:"#2a1a06",desk2:"#3a2609",win:"#e0b25a",winLo:"#b98b34",winHi:"#f6d999",ink:"#2a1a06",dim:"#7a5518",bar:"#8a5f1c",barInk:"#ffeec2",sel:"#2a1a06",selInk:"#ffd782",acc:"#8f2a12",ok:"#3f5a1c"}},LS_LANG="codelot.lang",LS_PAL="codelot.palette";function setCookie(i,a){try{document.cookie=i+"="+encodeURIComponent(a)+";path=/;max-age=31536000;samesite=lax"}catch{}}function getCookie(i){try{const a=document.cookie.match(new RegExp("(?:^|; )"+i+"=([^;]*)"));return a?decodeURIComponent(a[1]):null}catch{return null}}function remember(i,a){setCookie(i,a);try{localStorage.setItem(i,a)}catch{}}function recall(i){const a=getCookie(i);if(a)return a;try{return localStorage.getItem(i)}catch{return null}}function deobfMail(i){const a=String.fromCharCode.apply(null,i.start.mail);return Object.assign({},i,{start:Object.assign({},i.start,{mail:a}),contacts:Object.assign({},i.contacts,{mail:a})})}class Component extends DCLogic{constructor(){super(...arguments);k(this,"state",{phase:"boot",boot:0,sel:0,panel:null,t:null,lang:"en",langs:{},palette:null,ncMenu:null,ncSel:0,narrow:!1})}componentDidMount(){const t=recall(LS_LANG),e=recall(LS_PAL),n=((navigator.language||"en").slice(0,2)||"en").toLowerCase(),c=LANGS.indexOf(t)>=0?t:LANGS.indexOf(this.props.lang)>=0?this.props.lang:LANGS.indexOf(n)>=0?n:"en",s=PALETTE_ORDER.indexOf(e)>=0?e:null;this.setState({palette:s}),this.applyPalette(s||this.props.palette),this.loadLang(c),this.prefetched=!1,this.props.bootSequence===!1?this.setState({phase:"menu",boot:0}):this.tick=setInterval(()=>this.advanceBoot(),380),this.onKey=l=>this.handleKey(l),this.onDown=l=>{this.state.ncMenu&&(l.target&&l.target.closest&&l.target.closest("[data-nc-menu]")||this.setState({ncMenu:null}))},this.onResize=()=>{const l=window.innerWidth<560;l!==this.state.narrow&&this.setState({narrow:l})},this.onResize(),window.addEventListener("resize",this.onResize),window.addEventListener("keydown",this.onKey),document.addEventListener("mousedown",this.onDown)}componentDidUpdate(t){t.palette!==this.props.palette&&!this.state.palette&&this.applyPalette(this.props.palette),t.lang!==this.props.lang&&LANGS.indexOf(this.props.lang)>=0&&this.loadLang(this.props.lang)}componentWillUnmount(){clearInterval(this.tick),window.removeEventListener("keydown",this.onKey),window.removeEventListener("resize",this.onResize),document.removeEventListener("mousedown",this.onDown)}fetchLang(t){return import("./i18n/"+t+".js").then(e=>{const n=deobfMail(e.default),c=Object.assign({},this.state.langs);return c[t]=n,this.setState({langs:c}),n}).catch(()=>null)}loadLang(t){document.documentElement.lang=t;const e=this.state.langs[t];if(e){this.setState({lang:t,t:e});return}this.fetchLang(t).then(n=>{n&&this.setState({lang:t,t:n})})}pickLang(t){remember(LS_LANG,t),this.setState({ncMenu:null}),this.loadLang(t)}pickPalette(t){remember(LS_PAL,t),this.setState({palette:t,ncMenu:null}),this.applyPalette(t)}applyPalette(t){const e=PALETTES[t]||PALETTES.ibm,n=document.documentElement.style;n.setProperty("--desk",e.desk),n.setProperty("--desk2",e.desk2),n.setProperty("--win",e.win),n.setProperty("--win-lo",e.winLo),n.setProperty("--win-hi",e.winHi),n.setProperty("--ink",e.ink),n.setProperty("--dim",e.dim),n.setProperty("--bar",e.bar),n.setProperty("--bar-ink",e.barInk),n.setProperty("--sel",e.sel),n.setProperty("--sel-ink",e.selInk),n.setProperty("--acc",e.acc),n.setProperty("--ok",e.ok),document.body.style.background=e.desk}itemList(){return this.state.t&&this.state.t.items||[]}advanceBoot(){const t=(this.state.t&&this.state.t.boot||[]).length||6;if(this.state.boot>=t){clearInterval(this.tick),this.setState({phase:"menu"});return}this.setState(e=>({boot:e.boot+1}))}skipBoot(){clearInterval(this.tick),this.setState({phase:"menu",boot:99})}move(t){const e=this.itemList().length;this.state.phase!=="menu"||!e||this.setState(n=>({sel:(n.sel+t+e)%e}))}select(t){const e=this.itemList()[t];e&&(e.id==="exit"?this.setState({phase:"exit",sel:t}):this.setState({phase:"panel",panel:e.id,sel:t}))}back(){(this.state.phase==="panel"||this.state.phase==="exit")&&this.setState({phase:"menu",panel:null})}openHelp(){clearInterval(this.tick),this.setState({phase:"panel",panel:"help",boot:99,ncMenu:null})}goMenu(){clearInterval(this.tick),this.setState({phase:"menu",panel:null,boot:99,ncMenu:null})}run(){if(clearInterval(this.tick),this.props.bootSequence===!1){this.setState({phase:"menu",panel:null});return}this.setState({phase:"boot",panel:null,boot:0}),this.tick=setInterval(()=>this.advanceBoot(),240)}toggleNc(t){t==="lang"&&!this.prefetched&&(this.prefetched=!0,LANGS.forEach(e=>{this.state.langs[e]||this.fetchLang(e)})),this.setState(e=>({ncMenu:e.ncMenu===t?null:t,ncSel:0}))}ncOptions(){return this.state.ncMenu==="lang"?LANGS:this.state.ncMenu==="colour"?PALETTE_ORDER:[]}handleKey(t){const e=this.state;if(e.ncMenu){const o=this.ncOptions();if(t.key==="Escape"){this.setState({ncMenu:null}),t.preventDefault();return}if(t.key==="ArrowDown"){this.setState({ncSel:(e.ncSel+1)%o.length}),t.preventDefault();return}if(t.key==="ArrowUp"){this.setState({ncSel:(e.ncSel-1+o.length)%o.length}),t.preventDefault();return}if(t.key==="ArrowRight"||t.key==="ArrowLeft"){this.setState({ncMenu:e.ncMenu==="lang"?"colour":"lang",ncSel:0}),t.preventDefault();return}if(t.key==="Enter"||t.key===" "){e.ncMenu==="lang"?this.pickLang(o[e.ncSel]):this.pickPalette(o[e.ncSel]),t.preventDefault();return}return}if(t.key==="F1"){this.openHelp(),t.preventDefault();return}if(t.key==="F9"){this.toggleNc("lang"),t.preventDefault();return}const n=e.phase;if(n==="boot"){this.skipBoot(),t.preventDefault();return}if(n==="exit"){t.key==="Enter"||t.key===" "?(this.run(),t.preventDefault()):t.key==="Escape"&&(this.back(),t.preventDefault());return}const c=this.itemList(),s=(t.key||"").toUpperCase();if(n==="panel"){if(t.key==="Escape"||t.key==="Backspace"){this.back(),t.preventDefault();return}const o=c.findIndex(u=>u.key===s);o>=0&&(this.setState({sel:o}),this.select(o),t.preventDefault());return}if(t.key==="ArrowDown"){this.move(1),t.preventDefault();return}if(t.key==="ArrowUp"){this.move(-1),t.preventDefault();return}if(t.key==="Home"){this.setState({sel:0});return}if(t.key==="End"){this.setState({sel:c.length-1});return}if(t.key==="Enter"||t.key===" "){this.select(this.state.sel),t.preventDefault();return}const l=c.findIndex(o=>o.key===s);l>=0&&(this.setState({sel:l}),this.select(l),t.preventDefault())}pad(t,e){return t.length>=e?t:t+" ".repeat(e-t.length)}rowStyle(t){return"cursor:pointer;white-space:pre;padding:.1em .8em;"+(t?"background:var(--sel, #000080);color:var(--sel-ink, #ffffff);":"color:var(--ink, #000000);")}barStyle(t){return"cursor:pointer;padding:0 .45em;display:inline-block;"+(t?"background:var(--sel, #000080);color:var(--sel-ink, #ffffff);":"")}renderVals(){const{phase:t,sel:e,panel:n,boot:c,t:s,lang:l,ncMenu:o,ncSel:u}=this.state,g=this.itemList(),m=this.props.numberedItems!==!1,d=this.state.palette||this.props.palette||"ibm",y=s&&s.boot||[],b=g.map((r,h)=>{const p=h===e&&t==="menu";return{line:(m?"["+r.key+"]":"   ")+" "+this.pad(r.label,20)+(p?"\u25BA":" "),style:this.rowStyle(p),hover:()=>this.setState({sel:h}),open:()=>this.select(h)}}),S=LANGS.map((r,h)=>{const p=this.state.langs[r],f=p?p.name:r.toUpperCase(),v=o==="lang"&&h===u;return{line:(r===l?" \u221A ":"   ")+this.pad(f,10),style:this.rowStyle(v),hover:()=>this.setState({ncSel:h}),pick:()=>this.pickLang(r)}}),w=PALETTE_ORDER.map((r,h)=>{const p=s&&s.palettes&&s.palettes[r]||r.toUpperCase(),f=o==="colour"&&h===u;return{line:(r===d?" \u221A ":"   ")+this.pad(p,10),style:this.rowStyle(f),hover:()=>this.setState({ncSel:h}),pick:()=>this.pickPalette(r)}});return{t:s,items:b,langItems:S,colourItems:w,langOpen:o==="lang",colourOpen:o==="colour",langBtnLabel:(this.state.narrow?"":(s&&s.status&&s.status.lang||"Lang:")+" ")+l.toUpperCase(),colourBtnLabel:(this.state.narrow?"":(s&&s.status&&s.status.colour||"Colours:")+" ")+(s&&s.palettes&&s.palettes[d]||d.toUpperCase()),langBtnStyle:this.barStyle(o==="lang"),colourBtnStyle:this.barStyle(o==="colour"),toggleLangMenu:()=>this.toggleNc("lang"),toggleColourMenu:()=>this.toggleNc("colour"),isBoot:t==="boot",isMenu:t==="menu",isPanel:t==="panel",isExit:t==="exit",showAbout:n==="about",showProjects:n==="projects",showTech:n==="tech",showRepo:n==="repo",showStart:n==="start",showContacts:n==="contacts",showHelp:n==="help",panelTitle:s&&s.titles&&s.titles[n]||"",startMailHref:s?"mailto:"+s.start.mail:"",contactsMailHref:s?"mailto:"+s.contacts.mail:"",bootShown:y.slice(0,c),hintText:(g[e]||{}).hint||"",statusRight:t==="menu"&&s?s.status.item+" "+(e+1)+" "+s.status.of+" "+g.length:s?s.status.running:"",shellStyle:"width:min(700px,100%);max-height:100%;display:flex;flex-direction:column;min-height:0;",goMenu:()=>this.goMenu(),openHelp:()=>this.openHelp(),moveNext:()=>t==="menu"?this.move(1):this.goMenu(),enterSel:()=>t==="exit"?this.run():t==="menu"?this.select(e):this.goMenu(),escBack:()=>t==="boot"?this.skipBoot():this.back()}}}
+var L=Object.defineProperty;var M=(i,a,t)=>a in i?L(i,a,{enumerable:!0,configurable:!0,writable:!0,value:t}):i[a]=t;var k=(i,a,t)=>M(i,typeof a!="symbol"?a+"":a,t);const LANGS=["en","ru","de","fr","es","it","pt"],PALETTE_ORDER=["ibm","sand","amber"],PALETTES={ibm:{desk:"#0000a8",desk2:"#2a2ac4",win:"#a8a8a8",winLo:"#7a7a7a",winHi:"#e0e0e0",ink:"#000000",dim:"#545454",bar:"#00a8a8",barInk:"#000040",sel:"#000080",selInk:"#ffffff",acc:"#a80000",ok:"#005400"},sand:{desk:"#5c4b32",desk2:"#7d6845",win:"#d6c49c",winLo:"#b8a37a",winHi:"#efe2c0",ink:"#2a2013",dim:"#6d5b3d",bar:"#8a7350",barInk:"#f6ecd2",sel:"#2a2013",selInk:"#f6ecd2",acc:"#8c2f1a",ok:"#3d5c2a"},amber:{desk:"#2a1a06",desk2:"#3a2609",win:"#e0b25a",winLo:"#b98b34",winHi:"#f6d999",ink:"#2a1a06",dim:"#7a5518",bar:"#8a5f1c",barInk:"#ffeec2",sel:"#2a1a06",selInk:"#ffd782",acc:"#8f2a12",ok:"#3f5a1c"}},LS_LANG="codelot.lang",LS_PAL="codelot.palette",LS_VIEW="codelot.view";function setCookie(i,a){try{document.cookie=i+"="+encodeURIComponent(a)+";path=/;max-age=31536000;samesite=lax"}catch{}}function getCookie(i){try{const a=document.cookie.match(new RegExp("(?:^|; )"+i+"=([^;]*)"));return a?decodeURIComponent(a[1]):null}catch{return null}}function remember(i,a){setCookie(i,a);try{localStorage.setItem(i,a)}catch{}}function recall(i){const a=getCookie(i);if(a)return a;try{return localStorage.getItem(i)}catch{return null}}function takeView(){try{const i=sessionStorage.getItem(LS_VIEW);return sessionStorage.removeItem(LS_VIEW),i}catch{return null}}function deobfMail(i){const a=String.fromCharCode.apply(null,i.start.mail);return Object.assign({},i,{start:Object.assign({},i.start,{mail:a}),contacts:Object.assign({},i.contacts,{mail:a})})}class Component extends DCLogic{constructor(){super(...arguments);k(this,"state",{phase:"boot",boot:0,sel:0,panel:null,t:null,lang:"en",langs:{},palette:null,ncMenu:null,ncSel:0,narrow:!1})}componentDidMount(){const t=document.documentElement.lang,e=recall(LS_PAL),v=takeView(),n=((navigator.language||"en").slice(0,2)||"en").toLowerCase(),c=LANGS.indexOf(t)>=0?t:LANGS.indexOf(this.props.lang)>=0?this.props.lang:LANGS.indexOf(n)>=0?n:"en",s=PALETTE_ORDER.indexOf(e)>=0?e:null;this.setState({palette:s}),this.applyPalette(s||this.props.palette),this.loadLang(c),this.prefetched=!1,v?this.setState(v==="menu"?{phase:"menu",boot:99}:{phase:"panel",panel:v,boot:99}):this.props.bootSequence===!1?this.setState({phase:"menu",boot:0}):this.tick=setInterval(()=>this.advanceBoot(),380),this.onKey=l=>this.handleKey(l),this.onDown=l=>{this.state.ncMenu&&(l.target&&l.target.closest&&l.target.closest("[data-nc-menu]")||this.setState({ncMenu:null}))},this.onResize=()=>{const l=window.innerWidth<560;l!==this.state.narrow&&this.setState({narrow:l})},this.onResize(),window.addEventListener("resize",this.onResize),window.addEventListener("keydown",this.onKey),document.addEventListener("mousedown",this.onDown)}componentDidUpdate(t){t.palette!==this.props.palette&&!this.state.palette&&this.applyPalette(this.props.palette),t.lang!==this.props.lang&&LANGS.indexOf(this.props.lang)>=0&&this.loadLang(this.props.lang)}componentWillUnmount(){clearInterval(this.tick),window.removeEventListener("keydown",this.onKey),window.removeEventListener("resize",this.onResize),document.removeEventListener("mousedown",this.onDown)}fetchLang(t){return import("/i18n/"+t+".js").then(e=>{const n=deobfMail(e.default),c=Object.assign({},this.state.langs);return c[t]=n,this.setState({langs:c}),n}).catch(()=>null)}loadLang(t){document.documentElement.lang=t;const e=this.state.langs[t];if(e){this.setState({lang:t,t:e});return}this.fetchLang(t).then(n=>{n&&this.setState({lang:t,t:n})})}pickLang(t){if(remember(LS_LANG,t),this.setState({ncMenu:null}),t===this.state.lang)return;try{sessionStorage.setItem(LS_VIEW,this.state.phase==="panel"&&this.state.panel||"menu")}catch{}location.assign(t==="en"?"/":"/"+t+"/")}pickPalette(t){remember(LS_PAL,t),this.setState({palette:t,ncMenu:null}),this.applyPalette(t)}applyPalette(t){const e=PALETTES[t]||PALETTES.ibm,n=document.documentElement.style;n.setProperty("--desk",e.desk),n.setProperty("--desk2",e.desk2),n.setProperty("--win",e.win),n.setProperty("--win-lo",e.winLo),n.setProperty("--win-hi",e.winHi),n.setProperty("--ink",e.ink),n.setProperty("--dim",e.dim),n.setProperty("--bar",e.bar),n.setProperty("--bar-ink",e.barInk),n.setProperty("--sel",e.sel),n.setProperty("--sel-ink",e.selInk),n.setProperty("--acc",e.acc),n.setProperty("--ok",e.ok),document.body.style.background=e.desk}itemList(){return this.state.t&&this.state.t.items||[]}advanceBoot(){const t=(this.state.t&&this.state.t.boot||[]).length||6;if(this.state.boot>=t){clearInterval(this.tick),this.setState({phase:"menu"});return}this.setState(e=>({boot:e.boot+1}))}skipBoot(){clearInterval(this.tick),this.setState({phase:"menu",boot:99})}move(t){const e=this.itemList().length;this.state.phase!=="menu"||!e||this.setState(n=>({sel:(n.sel+t+e)%e}))}select(t){const e=this.itemList()[t];e&&(e.id==="exit"?this.setState({phase:"exit",sel:t}):this.setState({phase:"panel",panel:e.id,sel:t}))}back(){(this.state.phase==="panel"||this.state.phase==="exit")&&this.setState({phase:"menu",panel:null})}openHelp(){clearInterval(this.tick),this.setState({phase:"panel",panel:"help",boot:99,ncMenu:null})}goMenu(){clearInterval(this.tick),this.setState({phase:"menu",panel:null,boot:99,ncMenu:null})}run(){if(clearInterval(this.tick),this.props.bootSequence===!1){this.setState({phase:"menu",panel:null});return}this.setState({phase:"boot",panel:null,boot:0}),this.tick=setInterval(()=>this.advanceBoot(),240)}toggleNc(t){t==="lang"&&!this.prefetched&&(this.prefetched=!0,LANGS.forEach(e=>{this.state.langs[e]||this.fetchLang(e)})),this.setState(e=>({ncMenu:e.ncMenu===t?null:t,ncSel:0}))}ncOptions(){return this.state.ncMenu==="lang"?LANGS:this.state.ncMenu==="colour"?PALETTE_ORDER:[]}handleKey(t){const e=this.state,x=t.target&&t.target.closest?t.target:null;if(t.ctrlKey||t.metaKey||t.altKey||window.scrollY>window.innerHeight/2||x&&(x.closest("#doc")||t.key==="Enter"&&x.closest("a")))return;if(e.ncMenu){const o=this.ncOptions();if(t.key==="Escape"){this.setState({ncMenu:null}),t.preventDefault();return}if(t.key==="ArrowDown"){this.setState({ncSel:(e.ncSel+1)%o.length}),t.preventDefault();return}if(t.key==="ArrowUp"){this.setState({ncSel:(e.ncSel-1+o.length)%o.length}),t.preventDefault();return}if(t.key==="ArrowRight"||t.key==="ArrowLeft"){this.setState({ncMenu:e.ncMenu==="lang"?"colour":"lang",ncSel:0}),t.preventDefault();return}if(t.key==="Enter"||t.key===" "){e.ncMenu==="lang"?this.pickLang(o[e.ncSel]):this.pickPalette(o[e.ncSel]),t.preventDefault();return}return}if(t.key==="F1"){this.openHelp(),t.preventDefault();return}if(t.key==="F9"){this.toggleNc("lang"),t.preventDefault();return}const n=e.phase;if(n==="boot"){this.skipBoot(),t.preventDefault();return}if(n==="exit"){t.key==="Enter"||t.key===" "?(this.run(),t.preventDefault()):t.key==="Escape"&&(this.back(),t.preventDefault());return}const c=this.itemList(),s=(t.key||"").toUpperCase();if(n==="panel"){const j={ArrowDown:60,ArrowUp:-60,PageDown:300,PageUp:-300}[t.key],q=document.getElementById("dosbody");if(j&&q){const z=q.scrollTop;q.scrollTop=z+j,q.scrollTop!==z&&t.preventDefault();return}if(t.key==="Escape"||t.key==="Backspace"){this.back(),t.preventDefault();return}const o=c.findIndex(u=>u.key===s);o>=0&&(this.setState({sel:o}),this.select(o),t.preventDefault());return}if(t.key==="ArrowDown"){this.move(1),t.preventDefault();return}if(t.key==="ArrowUp"){this.move(-1),t.preventDefault();return}if(t.key==="Home"){this.setState({sel:0});return}if(t.key==="End"){this.setState({sel:c.length-1});return}if(t.key==="Enter"||t.key===" "){this.select(this.state.sel),t.preventDefault();return}const l=c.findIndex(o=>o.key===s);l>=0&&(this.setState({sel:l}),this.select(l),t.preventDefault())}pad(t,e){return t.length>=e?t:t+" ".repeat(e-t.length)}rowStyle(t){return"cursor:pointer;white-space:pre;padding:.1em .8em;"+(t?"background:var(--sel, #000080);color:var(--sel-ink, #ffffff);":"color:var(--ink, #000000);")}barStyle(t){return"cursor:pointer;padding:0 .45em;display:inline-block;"+(t?"background:var(--sel, #000080);color:var(--sel-ink, #ffffff);":"")}renderVals(){const{phase:t,sel:e,panel:n,boot:c,t:s,lang:l,ncMenu:o,ncSel:u}=this.state,g=this.itemList(),m=this.props.numberedItems!==!1,d=this.state.palette||this.props.palette||"ibm",y=s&&s.boot||[],b=g.map((r,h)=>{const p=h===e&&t==="menu";return{line:(m?"["+r.key+"]":"   ")+" "+this.pad(r.label,20)+(p?"\u25BA":" "),style:this.rowStyle(p),hover:()=>this.setState({sel:h}),open:()=>this.select(h)}}),S=LANGS.map((r,h)=>{const p=this.state.langs[r],f=p?p.name:r.toUpperCase(),v=o==="lang"&&h===u;return{line:(r===l?" \u221A ":"   ")+this.pad(f,10),style:this.rowStyle(v),hover:()=>this.setState({ncSel:h}),pick:()=>this.pickLang(r)}}),w=PALETTE_ORDER.map((r,h)=>{const p=s&&s.palettes&&s.palettes[r]||r.toUpperCase(),f=o==="colour"&&h===u;return{line:(r===d?" \u221A ":"   ")+this.pad(p,10),style:this.rowStyle(f),hover:()=>this.setState({ncSel:h}),pick:()=>this.pickPalette(r)}});return{t:s,docTitle:s&&s.projects.head.what||"",items:b,langItems:S,colourItems:w,langOpen:o==="lang",colourOpen:o==="colour",langBtnLabel:(this.state.narrow?"":(s&&s.status&&s.status.lang||"Lang:")+" ")+l.toUpperCase(),colourBtnLabel:(this.state.narrow?"":(s&&s.status&&s.status.colour||"Colours:")+" ")+(s&&s.palettes&&s.palettes[d]||d.toUpperCase()),langBtnStyle:this.barStyle(o==="lang"),colourBtnStyle:this.barStyle(o==="colour"),toggleLangMenu:()=>this.toggleNc("lang"),toggleColourMenu:()=>this.toggleNc("colour"),isBoot:t==="boot",isMenu:t==="menu",isPanel:t==="panel",isExit:t==="exit",showAbout:n==="about",showProjects:n==="projects",showTech:n==="tech",showRepo:n==="repo",showStart:n==="start",showContacts:n==="contacts",showHelp:n==="help",panelTitle:s&&s.titles&&s.titles[n]||"",startMailHref:s?"mailto:"+s.start.mail:"",contactsMailHref:s?"mailto:"+s.contacts.mail:"",bootShown:y.slice(0,c),hintText:(g[e]||{}).hint||"",statusRight:t==="menu"&&s?s.status.item+" "+(e+1)+" "+s.status.of+" "+g.length:s?s.status.running:"",shellStyle:"width:min(700px,100%);max-height:100%;display:flex;flex-direction:column;min-height:0;",goMenu:()=>this.goMenu(),openHelp:()=>this.openHelp(),moveNext:()=>t==="menu"?this.move(1):this.goMenu(),enterSel:()=>t==="exit"?this.run():t==="menu"?this.select(e):this.goMenu(),escBack:()=>t==="boot"?this.skipBoot():this.back()}}}
+</script>
+<!-- gen:main -->
+<main class="doc" id="doc">
+<nav class="doc-nav" aria-label="Languages"><span aria-current="page">English</span> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/pt/" hreflang="pt" lang="pt">Português</a></nav>
+<h1>Codelot: AI systems, cloud infrastructure, business apps and CRM</h1>
+<h2 id="about">ABOUT</h2>
+<p class="lead">We build AI systems the way DOS utilities were built: small, fast, and honest about what they do. Models go to work inside real business processes, and we run the cloud underneath them.</p>
+<table>
+  <tr><th scope="row">Team</th><td>AI, platform and data engineers</td></tr>
+  <tr><th scope="row">Based in</th><td>United Kingdom</td></tr>
+  <tr><th scope="row">Focus</th><td>applied AI · cloud · business systems</td></tr>
+  <tr><th scope="row">Engagement</th><td>fixed-scope builds · retained squads</td></tr>
+</table>
+<p>NOTE: every AI pilot ships with a plan for production. No demos that die.</p>
+<h2 id="live">LIVE PROJECTS</h2>
+<section id="sport-adviser">
+<h3><a href="https://sportadviser.co.uk/">Sport Adviser</a>: Garmin MCP server for AI assistants</h3>
+<p>Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gemini and other AI assistants. Athletes and coaches ask about workouts, sleep and recovery, and send new workouts to the watch.</p>
+<ul>
+  <li>MCP server built from scratch: about 70 tools behind access control and a versioned contract, with a consent-scoped coach mode.</li>
+  <li>Model-routing layer with provider failover, a model per task, budgets, bring-your-own-key and a redacted call log.</li>
+  <li>Session reviews scored by a second model, and training hypotheses checked against the athlete's own data.</li>
+  <li>Workouts generated in Garmin's format and pushed to the device only after the athlete confirms.</li>
+  <li>About 16,000 automated tests, mutation testing and a live run before every release.</li>
+</ul>
+<p class="meta">Own product · Laravel · MCP · LLM · <a href="https://sportadviser.co.uk/">sportadviser.co.uk</a></p>
+</section>
+<section id="novella">
+<h3><a href="https://novella.observer/">Novella</a>: EU legislation monitoring platform</h3>
+<p>Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.</p>
+<ul>
+  <li>AI in the document pipeline: translation, semantic search, and links between documents checked by AI with quoted evidence.</li>
+  <li>From first commit to working production in 3 months, on Laravel 13, PostgreSQL with pgvector and Filament.</li>
+  <li>Architecture boundaries enforced by automated tests rather than agreements.</li>
+  <li>Unit, property-based, mutation, integration and contract tests chosen by risk zone.</li>
+</ul>
+<p class="meta">Own product, since September 2026 · Laravel · pgvector · AI · <a href="https://novella.observer/">novella.observer</a></p>
+</section>
+<section id="specchietto">
+<h3><a href="https://specchietto.store/">Specchietto.store</a>: Car mirror store with a WhatsApp AI assistant</h3>
+<p>Specchietto.store sells car mirrors, mirror glass and covers across Italy. Its WhatsApp sales channel uses an AI assistant that identifies the car from a plate number or a photo of the registration document, matches the mirror, creates the order and sends a payment link.</p>
+<ul>
+  <li>Unified WhatsApp inbox (Twilio) for operators, with a customer card and an order builder; complex cases go to a person.</li>
+  <li>Part-to-vehicle matching data extracted with LLMs for about 7,700 parts, with human review of AI suggestions.</li>
+  <li>10,000-page store in three languages with server-side rendering, schema.org data, llms.txt and a Google Merchant Center feed.</li>
+  <li>Stripe checkout, shipping rates, click-and-collect and Italian and EU compliance.</li>
+</ul>
+<p class="meta">Built for Tutto Per Quattro, Turin, September to November 2026 · Laravel · Stripe · Twilio · <a href="https://specchietto.store/">specchietto.store</a></p>
+</section>
+<h2 id="projects">PROJECTS — WHAT WE DELIVER</h2>
+<ol>
+  <li id="service-01">AI assistants and copilots for staff (LLM · RAG)</li>
+  <li id="service-02">AI agents that run business workflows (agents · tools)</li>
+  <li id="service-03">Document and email processing with AI (OCR · LLM)</li>
+  <li id="service-04">AI inside CRM: scoring, replies, calls (Bitrix24 · AI)</li>
+  <li id="service-05">Private model hosting and fine-tuning (GPU · VPC)</li>
+  <li id="service-06">ML pipelines, evaluation and guardrails (MLOps)</li>
+  <li id="service-07">Cloud infrastructure and landing zones (AWS · GCP)</li>
+  <li id="service-08">Migration from on-premise to cloud (AWS · GCP)</li>
+  <li id="service-09">Containers, CI/CD and IaC pipelines (K8s · Terraform)</li>
+  <li id="service-10">Data platforms, ETL and integrations (ETL · API)</li>
+  <li id="service-11">Web platforms, portals and back-office (web · cloud)</li>
+  <li id="service-12">CRM deployment and custom modules (Bitrix24)</li>
+  <li id="service-13">Monitoring, support and SLA cover (24/7 · on-call)</li>
+</ol>
+<p>NOTE: most engagements now start with an AI use case and end with the infrastructure that keeps it running.</p>
+<h2 id="tech">TECHNOLOGY — AI &amp; PLATFORM MODULES</h2>
+<div class="doc-tech">
+<section>
+<h3>ARTIFICIAL INTELLIGENCE</h3>
+<ul>
+  <li>LLM integrations</li>
+  <li>RAG &amp; vector search</li>
+  <li>Autonomous agents</li>
+  <li>Voice &amp; speech</li>
+  <li>Computer vision</li>
+  <li>Fine-tuning &amp; evals</li>
+</ul>
+</section>
+<section>
+<h3>AI OPERATIONS</h3>
+<ul>
+  <li>Private model hosting</li>
+  <li>Prompt &amp; cost control</li>
+  <li>Guardrails &amp; audit</li>
+  <li>Human-in-the-loop</li>
+  <li>Data pipelines for AI</li>
+  <li>GPU capacity planning</li>
+</ul>
+</section>
+<section>
+<h3>CLOUD</h3>
+<ul>
+  <li>Amazon Web Services</li>
+  <li>Google Cloud</li>
+  <li>Hybrid &amp; on-premise</li>
+  <li>Cost optimisation</li>
+</ul>
+</section>
+<section>
+<h3>INFRASTRUCTURE</h3>
+<ul>
+  <li>Kubernetes clusters</li>
+  <li>Infrastructure as code</li>
+  <li>CI/CD pipelines</li>
+  <li>Monitoring &amp; alerting</li>
+</ul>
+</section>
+<section>
+<h3>DATA</h3>
+<ul>
+  <li>Databases &amp; warehouses</li>
+  <li>ETL and migrations</li>
+  <li>System integrations</li>
+  <li>Backup &amp; recovery</li>
+</ul>
+</section>
+<section>
+<h3>BUSINESS SYSTEMS</h3>
+<ul>
+  <li>Bitrix24 CRM</li>
+  <li>Portals &amp; back-office</li>
+  <li>Workflow automation</li>
+  <li>Reporting dashboards</li>
+</ul>
+</section>
+</div>
+<h2 id="repo">REPOSITORIES — OPEN SOURCE</h2>
+<p>Reusable pieces of our work are published as open source. Group: <a href="https://gitlab.com/codelot">gitlab.com/codelot</a></p>
+<ul>
+  <li>agent-runtime — tool-calling loop with guardrails (SOON)</li>
+  <li>rag-kit — retrieval pipeline and evaluation harness (SOON)</li>
+  <li>bitrix-connect — Bitrix24 API client and webhooks (SOON)</li>
+  <li>tf-landing-zone — Terraform baseline for AWS and GCP (SOON)</li>
+</ul>
+<p>NOTE: repositories go public once they are cleared for release. Ask if you need one earlier.</p>
+<h2 id="start">START A PROJECT — INTAKE PROCEDURE</h2>
+<ol>
+  <li>Send a short brief: the problem, who it affects, any deadline.</li>
+  <li>We reply within one working day with questions or a call slot.</li>
+  <li>Free scoping session — 45 minutes, no deck required.</li>
+  <li>You get a written plan: scope, milestones, price, risks.</li>
+  <li>Pilot in 2–4 weeks, then production with support in place.</li>
+</ol>
+<h3>USEFUL TO INCLUDE</h3>
+<ul>
+  <li>What the process looks like today</li>
+  <li>Systems involved (cloud, CRM, databases)</li>
+  <li>Data you can share, and what you cannot</li>
+  <li>A finished specification — not required</li>
+</ul>
+<p data-mail hidden>Write to <a></a> — plain text is fine.</p>
+<h2 id="faq">QUESTIONS AND ANSWERS</h2>
+<h3>What does Codelot do?</h3>
+<p>We build AI systems the way DOS utilities were built: small, fast, and honest about what they do. Models go to work inside real business processes, and we run the cloud underneath them.</p>
+<h3>What services does Codelot provide?</h3>
+<p>AI assistants and copilots for staff; AI agents that run business workflows; document and email processing with AI; AI inside CRM: scoring, replies, calls; private model hosting and fine-tuning; ML pipelines, evaluation and guardrails; cloud infrastructure and landing zones; migration from on-premise to cloud; containers, CI/CD and IaC pipelines; data platforms, ETL and integrations; web platforms, portals and back-office; CRM deployment and custom modules; monitoring, support and SLA cover.</p>
+<h3>Which products has Codelot built?</h3>
+<p>Sport Adviser: Garmin MCP server for AI assistants; Novella: EU legislation monitoring platform; Specchietto.store: Car mirror store with a WhatsApp AI assistant.</p>
+<h3>Which cloud and infrastructure technologies does Codelot work with?</h3>
+<p>Amazon Web Services; Google Cloud; hybrid &amp; on-premise; cost optimisation; Kubernetes clusters; infrastructure as code; CI/CD pipelines; monitoring &amp; alerting.</p>
+<h3>What engagement formats does Codelot offer?</h3>
+<p>Fixed-scope builds, retained squads.</p>
+<h3>How does a project with Codelot start?</h3>
+<p>Send a short brief: the problem, who it affects, any deadline. We reply within one working day with questions or a call slot. Free scoping session — 45 minutes, no deck required. You get a written plan: scope, milestones, price, risks.</p>
+<h3>Is the first meeting free?</h3>
+<p>Free scoping session — 45 minutes, no deck required.</p>
+<h3>How long does an AI pilot take?</h3>
+<p>Pilot in 2–4 weeks, then production with support in place.</p>
+<h3>Where is the Codelot office and when is it open?</h3>
+<p>Unit 4, Old Street Yard, London EC1V. Mon–Fri 09:00–18:00 GMT.</p>
+<h2 id="contacts">CONTACTS — REACH THE OFFICE</h2>
+<table>
+  <tr data-mail hidden><th scope="row">E-MAIL</th><td><a></a></td></tr>
+  <tr><th scope="row">ADDRESS</th><td>Unit 4, Old Street Yard, London EC1V</td></tr>
+  <tr><th scope="row">HOURS</th><td>Mon–Fri 09:00–18:00 GMT</td></tr>
+</table>
+<p>Send a brief in plain text. We reply within one working day.</p>
+<footer class="doc-foot">Codelot · Updated: <time datetime="2026-12-22">22 December 2026</time></footer>
+</main>
+<!-- /gen:main -->
+<script>
+(function () {
+  var addr = String.fromCharCode(104,101,108,108,111,64,99,111,100,101,108,111,116,46,117,107);
+  document.querySelectorAll("#doc [data-mail]").forEach(function (el) {
+    var a = el.querySelector("a");
+    a.href = "mailto:" + addr;
+    a.textContent = addr;
+    el.hidden = false;
+  });
+})();
 </script>
 </body>
 </html>

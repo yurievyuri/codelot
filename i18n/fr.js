@@ -102,6 +102,48 @@ export default {
     "note": "chaque pilote IA arrive avec un plan de mise en production. Pas de démos sans lendemain."
   },
   "projects": {
+    live: {
+      title: "PROJETS EN LIGNE",
+      rows: [
+        {
+          id: "sport-adviser", name: "Sport Adviser", url: "https://sportadviser.co.uk/", web: "sportadviser.co.uk", p: "Laravel · MCP · LLM",
+          what: "Serveur MCP Garmin pour assistants IA",
+          kind: "Produit maison",
+          intro: "Sport Adviser est un serveur MCP qui relie les données Garmin à ChatGPT, Claude, Gemini et d'autres assistants IA. Sportifs et entraîneurs posent des questions sur les séances, le sommeil et la récupération, et envoient de nouvelles séances sur la montre.",
+          points: [
+            "Serveur MCP conçu de zéro : environ 70 outils avec contrôle d'accès et contrat versionné, et un mode entraîneur soumis au consentement.",
+            "Routage des modèles avec bascule entre fournisseurs, un modèle par tâche, des budgets, les clés propres des utilisateurs et un journal des appels expurgé.",
+            "Analyses de séances notées par un second modèle, et hypothèses d'entraînement vérifiées sur les données du sportif.",
+            "Séances générées au format Garmin et envoyées sur l'appareil uniquement après confirmation du sportif.",
+            "Environ 16 000 tests automatisés, des tests de mutation et un essai réel avant chaque version.",
+          ],
+        },
+        {
+          id: "novella", name: "Novella", url: "https://novella.observer/", web: "novella.observer", p: "Laravel · pgvector · AI",
+          what: "Plateforme de veille de la législation européenne",
+          kind: "Produit maison, depuis septembre 2026",
+          intro: "Novella suit les lois des pays de l'Union européenne et la façon dont les directives européennes y sont transposées. Le service conserve chaque version d'un document, la traduit et montre ce qui a changé. Il s'adresse aux spécialistes de la conformité, aux juristes et aux entreprises actives dans plusieurs pays de l'UE.",
+          points: [
+            "L'IA dans le traitement des documents : traduction, recherche sémantique et liens entre documents vérifiés par l'IA, citations à l'appui.",
+            "Du premier commit à la production en 3 mois, sur Laravel 13, PostgreSQL avec pgvector et Filament.",
+            "Les limites de l'architecture sont garanties par des tests automatisés plutôt que par des accords.",
+            "Tests unitaires, fondés sur les propriétés, de mutation, d'intégration et de contrat, choisis selon les zones de risque.",
+          ],
+        },
+        {
+          id: "specchietto", name: "Specchietto.store", url: "https://specchietto.store/", web: "specchietto.store", p: "Laravel · Stripe · Twilio",
+          what: "Boutique de rétroviseurs avec assistant IA sur WhatsApp",
+          kind: "Réalisé pour Tutto Per Quattro, Turin, de septembre à novembre 2026",
+          intro: "Specchietto.store vend des rétroviseurs, des miroirs et des coques dans toute l'Italie. Son canal de vente WhatsApp s'appuie sur un assistant IA qui identifie la voiture à partir de la plaque ou d'une photo du certificat d'immatriculation, trouve le rétroviseur, crée la commande et envoie un lien de paiement.",
+          points: [
+            "Boîte de réception WhatsApp commune (Twilio) pour les opérateurs, avec fiche client et création de commande ; les cas complexes sont confiés à une personne.",
+            "Correspondances entre pièces et véhicules extraites par LLM pour environ 7 700 pièces, avec contrôle humain des suggestions de l'IA.",
+            "Boutique de 10 000 pages en trois langues, avec rendu côté serveur, données schema.org, llms.txt et flux Google Merchant Center.",
+            "Paiement Stripe, tarifs de livraison, retrait sur place et conformité italienne et européenne.",
+          ],
+        },
+      ],
+    },
     "head": {
       "n": "N°",
       "what": "CE QUE NOUS CONSTRUISONS",
@@ -391,5 +433,23 @@ export default {
     "sand": "SABLE",
     "amber": "AMBRE"
   },
-  "dir": "ltr"
+  "dir": "ltr",
+  // Readable page only (scripts/build-pages.mjs). Answers to the questions are assembled from the texts above.
+  page: {
+    ai: "Intelligence artificielle",
+    faq: "Questions et réponses",
+    langs: "Langues",
+    updated: "Mis à jour",
+    questions: [
+      "Que fait Codelot ?",
+      "Quels services propose Codelot ?",
+      "Quels produits Codelot a-t-il créés ?",
+      "Avec quelles technologies cloud et d'infrastructure Codelot travaille-t-il ?",
+      "Quels formats de collaboration propose Codelot ?",
+      "Comment démarre un projet avec Codelot ?",
+      "Le premier rendez-vous est-il gratuit ?",
+      "Combien de temps dure un pilote IA ?",
+      "Où se trouve le bureau de Codelot et quand est-il ouvert ?",
+    ],
+  },
 };

@@ -1,0 +1,38 @@
+/* The DOS screen holds its height while the runtime loads, so the text below does not jump. */
+:root{ --desk:#0000a8; --win:#a8a8a8; --win-hi:#e0e0e0; --bar:#00a8a8; --bar-ink:#000040; --sel-ink:#ffffff; }
+html,body{ margin:0; background:var(--desk); }
+#dos{ height:100vh; height:100svh; overflow:hidden; }
+
+/* Readable page under the DOS screen. Colours follow the palette picked on the screen. */
+.doc{
+  max-width:820px; margin:0 auto; padding:48px 24px 64px; box-sizing:border-box;
+  font:16px/1.7 ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace; color:var(--win-hi);
+}
+.doc h1{ margin:32px 0 16px; font-size:26px; line-height:1.35; color:var(--sel-ink); text-wrap:balance; }
+.doc h2{ margin:48px 0 16px; padding:4px 12px; font-size:19px; line-height:1.4; background:var(--bar); color:var(--bar-ink); }
+.doc h3{ margin:24px 0 4px; font-size:16px; line-height:1.5; color:var(--sel-ink); }
+.doc p{ margin:10px 0; }
+.doc .lead{ font-size:18px; color:var(--sel-ink); }
+.doc .meta{ color:var(--win); font-size:14px; }
+.doc a{ color:var(--sel-ink); text-decoration:underline; text-underline-offset:3px; }
+.doc a:hover{ background:var(--sel-ink); color:var(--desk); }
+.doc a:focus-visible{ outline:2px solid var(--sel-ink); outline-offset:3px; }
+.doc ::selection{ background:var(--sel-ink); color:var(--desk); }
+.doc ul{ margin:10px 0; padding-left:24px; }
+.doc ol{ margin:10px 0; padding-left:40px; }
+.doc li{ margin:6px 0; }
+.doc table{ width:100%; border-collapse:collapse; }
+.doc th,.doc td{ padding:8px 0; border-bottom:1px solid var(--win); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.doc th{ width:180px; padding-right:16px; font-weight:400; color:var(--win); }
+.doc-tech{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0 24px; }
+.doc-nav{ display:flex; flex-wrap:wrap; gap:4px 20px; }
+.doc-nav a,.doc-nav span{ padding:6px 0; }
+.doc-foot{ margin-top:48px; padding-top:16px; border-top:1px solid var(--win); color:var(--win); font-size:14px; }
+
+@media (max-width:640px){
+  .doc{ padding:32px 16px 48px; font-size:15px; }
+  .doc h1{ font-size:21px; }
+  .doc h2{ font-size:17px; }
+  .doc .lead{ font-size:16px; }
+  .doc th{ width:128px; }
+}

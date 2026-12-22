@@ -1,0 +1,55 @@
+# Codelot
+
+> AI systems, cloud infrastructure, business apps and CRM. Every AI pilot ships with a plan for production. No demos that die.
+
+We build AI systems the way DOS utilities were built: small, fast, and honest about what they do. Models go to work inside real business processes, and we run the cloud underneath them.
+
+## Key facts
+
+- Team: AI, platform and data engineers
+- Based in: United Kingdom
+- Focus: applied AI · cloud · business systems
+- Engagement: fixed-scope builds · retained squads
+- Address: Unit 4, Old Street Yard, London EC1V
+- Hours: Mon–Fri 09:00–18:00 GMT
+
+## Live projects
+
+- [Sport Adviser](https://sportadviser.co.uk/): Garmin MCP server for AI assistants. Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gemini and other AI assistants. Athletes and coaches ask about workouts, sleep and recovery, and send new workouts to the watch.
+- [Novella](https://novella.observer/): EU legislation monitoring platform. Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.
+- [Specchietto.store](https://specchietto.store/): Car mirror store with a WhatsApp AI assistant. Specchietto.store sells car mirrors, mirror glass and covers across Italy. Its WhatsApp sales channel uses an AI assistant that identifies the car from a plate number or a photo of the registration document, matches the mirror, creates the order and sends a payment link.
+
+## Services
+
+- AI assistants and copilots for staff (LLM · RAG)
+- AI agents that run business workflows (agents · tools)
+- Document and email processing with AI (OCR · LLM)
+- AI inside CRM: scoring, replies, calls (Bitrix24 · AI)
+- Private model hosting and fine-tuning (GPU · VPC)
+- ML pipelines, evaluation and guardrails (MLOps)
+- Cloud infrastructure and landing zones (AWS · GCP)
+- Migration from on-premise to cloud (AWS · GCP)
+- Containers, CI/CD and IaC pipelines (K8s · Terraform)
+- Data platforms, ETL and integrations (ETL · API)
+- Web platforms, portals and back-office (web · cloud)
+- CRM deployment and custom modules (Bitrix24)
+- Monitoring, support and SLA cover (24/7 · on-call)
+
+## Contact
+
+Send a brief in plain text. We reply within one working day. The e-mail address is shown in the Contacts section of https://codelot.uk/ (it needs JavaScript).
+
+## Pages
+
+- [English](https://codelot.uk/): AI systems, cloud infrastructure, business apps and CRM.
+- [Русский](https://codelot.uk/ru/): AI-системы, облака, бизнес-приложения и CRM.
+- [Deutsch](https://codelot.uk/de/): KI-Systeme, Cloud, Geschäftsanwendungen und CRM.
+- [Français](https://codelot.uk/fr/): Systèmes IA, cloud, applications métier et CRM.
+- [Español](https://codelot.uk/es/): Sistemas de IA, nube, aplicaciones de negocio y CRM.
+- [Italiano](https://codelot.uk/it/): Sistemi IA, cloud, applicazioni aziendali e CRM.
+- [Português](https://codelot.uk/pt/): Sistemas de IA, nuvem, aplicações de negócio e CRM.
+- [Full text](https://codelot.uk/llms-full.txt): everything on the site in one plain-text file, in English
+
+## Optional
+
+- [GitLab](https://gitlab.com/codelot): open-source repositories, not published yet
