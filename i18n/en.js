@@ -121,6 +121,7 @@ export default {
     head: { repo: "REPOSITORY", state: "STATE" },
     rows: [
       { name: "website-editorial-rules — editorial rules for website texts and a Claude Code plugin", state: "LIVE", url: "https://github.com/yurievyuri/website-editorial-rules" },
+      { name: "claude-starter — CLAUDE.md engineering rules for Claude Code, with skills and a linter", state: "LIVE", url: "https://github.com/yurievyuri/claude-starter" },
       { name: "agent-runtime — tool-calling loop with guardrails", state: "SOON" },
       { name: "rag-kit — retrieval pipeline and evaluation harness", state: "SOON" },
       { name: "bitrix-connect — Bitrix24 API client and webhooks", state: "SOON" },

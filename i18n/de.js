@@ -293,6 +293,11 @@ export default {
         "url": "https://github.com/yurievyuri/website-editorial-rules"
       },
       {
+        "name": "claude-starter — Entwicklungsregeln (CLAUDE.md) für Claude Code mit Skills und Linter",
+        "state": "ONLINE",
+        "url": "https://github.com/yurievyuri/claude-starter"
+      },
+      {
         "name": "agent-runtime — Tool-Calling-Loop mit Guardrails",
         "state": "BALD"
       },

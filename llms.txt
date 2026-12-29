@@ -53,4 +53,5 @@ Send a brief in plain text. We reply within one working day. The e-mail address 
 ## Optional
 
 - [website-editorial-rules](https://github.com/yurievyuri/website-editorial-rules): editorial rules for website texts and a Claude Code plugin
+- [claude-starter](https://github.com/yurievyuri/claude-starter): CLAUDE.md engineering rules for Claude Code, with skills and a linter
 - [GitLab](https://gitlab.com/codelot): more open-source repositories, not published yet

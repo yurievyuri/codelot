@@ -293,6 +293,11 @@ export default {
         "url": "https://github.com/yurievyuri/website-editorial-rules"
       },
       {
+        "name": "claude-starter — regras de engenharia CLAUDE.md para o Claude Code, com skills e linter",
+        "state": "PÚBLICO",
+        "url": "https://github.com/yurievyuri/claude-starter"
+      },
+      {
         "name": "agent-runtime — ciclo de chamada de ferramentas com salvaguardas",
         "state": "BREVE"
       },

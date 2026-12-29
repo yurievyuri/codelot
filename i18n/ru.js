@@ -121,6 +121,7 @@ export default {
     head: { repo: "РЕПОЗИТОРИЙ", state: "СТАТУС" },
     rows: [
       { name: "website-editorial-rules — правила текстов для сайтов и плагин для Claude Code", state: "ОТКРЫТ", url: "https://github.com/yurievyuri/website-editorial-rules" },
+      { name: "claude-starter — инженерные правила CLAUDE.md для Claude Code, скиллы и линтер", state: "ОТКРЫТ", url: "https://github.com/yurievyuri/claude-starter" },
       { name: "agent-runtime — цикл вызова инструментов с ограничениями", state: "СКОРО" },
       { name: "rag-kit — конвейер поиска и оценка качества", state: "СКОРО" },
       { name: "bitrix-connect — клиент API и вебхуки Bitrix24", state: "СКОРО" },

@@ -125,6 +125,7 @@ Most engagements now start with an AI use case and end with the infrastructure t
 Reusable pieces of our work are published as open source. Group: https://gitlab.com/codelot
 
 - website-editorial-rules — editorial rules for website texts and a Claude Code plugin (live): https://github.com/yurievyuri/website-editorial-rules
+- claude-starter — CLAUDE.md engineering rules for Claude Code, with skills and a linter (live): https://github.com/yurievyuri/claude-starter
 - agent-runtime — tool-calling loop with guardrails (soon)
 - rag-kit — retrieval pipeline and evaluation harness (soon)
 - bitrix-connect — Bitrix24 API client and webhooks (soon)
