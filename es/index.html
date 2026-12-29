@@ -134,7 +134,7 @@
    "name": "Codelot: Sistemas de IA, nube, aplicaciones de negocio y CRM",
    "description": "Sistemas de IA, nube, aplicaciones de negocio y CRM. Cada piloto de IA llega con un plan de producción. Sin demos que mueren.",
    "inLanguage": "es",
-   "dateModified": "2026-12-22",
+   "dateModified": "2026-12-29",
    "isPartOf": {
     "@id": "https://codelot.uk/#website"
    },
@@ -574,7 +574,7 @@
                   </div>
                   <div style="display:grid;grid-template-columns:1fr 5.5em;gap:.3em .8em;">
                     <sc-for list="{{ t.repo.rows }}" as="row" hint-placeholder-count="4">
-                      <span>{{ row.name }}</span><span style="color:var(--dim, #545454);">{{ row.state }}</span>
+                      <span>{{ row.name }} <sc-if value="{{ row.url }}" hint-placeholder-val="{{ false }}"><a href="{{ row.url }}" target="_blank" rel="noreferrer">GitHub</a></sc-if></span><span style="color:var(--dim, #545454);">{{ row.state }}</span>
                     </sc-for>
                   </div>
                   <div style="border:1px solid var(--dim, #545454);padding:.3em .6em;">
@@ -798,6 +798,7 @@ var L=Object.defineProperty;var M=(i,a,t)=>a in i?L(i,a,{enumerable:!0,configura
 <h2 id="repo">REPOSITORIOS — CÓDIGO ABIERTO</h2>
 <p>Las piezas reutilizables de nuestro trabajo se publican como código abierto. Grupo: <a href="https://gitlab.com/codelot">gitlab.com/codelot</a></p>
 <ul>
+  <li><a href="https://github.com/yurievyuri/website-editorial-rules">website-editorial-rules — reglas editoriales para textos web y un plugin de Claude Code</a> (PÚBLICO)</li>
   <li>agent-runtime — bucle de llamada a herramientas con salvaguardas (PRONTO)</li>
   <li>rag-kit — pipeline de recuperación y evaluación (PRONTO)</li>
   <li>bitrix-connect — cliente de API y webhooks de Bitrix24 (PRONTO)</li>
@@ -846,7 +847,7 @@ var L=Object.defineProperty;var M=(i,a,t)=>a in i?L(i,a,{enumerable:!0,configura
   <tr><th scope="row">HORARIO</th><td>Lun–Vie 09:00–18:00 GMT</td></tr>
 </table>
 <p>Describa la tarea en texto sencillo. Respondemos en un día laborable.</p>
-<footer class="doc-foot">Codelot · Actualizado: <time datetime="2026-12-22">22 de diciembre de 2026</time></footer>
+<footer class="doc-foot">Codelot · Actualizado: <time datetime="2026-12-29">29 de diciembre de 2026</time></footer>
 </main>
 <!-- /gen:main -->
 <script>

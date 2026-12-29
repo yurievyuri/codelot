@@ -134,7 +134,7 @@
    "name": "Codelot: AI-системы, облака, бизнес-приложения и CRM",
    "description": "AI-системы, облака, бизнес-приложения и CRM. У каждого AI-пилота есть план вывода в продакшн. Демо ради демо не делаем.",
    "inLanguage": "ru",
-   "dateModified": "2026-12-22",
+   "dateModified": "2026-12-29",
    "isPartOf": {
     "@id": "https://codelot.uk/#website"
    },
@@ -574,7 +574,7 @@
                   </div>
                   <div style="display:grid;grid-template-columns:1fr 5.5em;gap:.3em .8em;">
                     <sc-for list="{{ t.repo.rows }}" as="row" hint-placeholder-count="4">
-                      <span>{{ row.name }}</span><span style="color:var(--dim, #545454);">{{ row.state }}</span>
+                      <span>{{ row.name }} <sc-if value="{{ row.url }}" hint-placeholder-val="{{ false }}"><a href="{{ row.url }}" target="_blank" rel="noreferrer">GitHub</a></sc-if></span><span style="color:var(--dim, #545454);">{{ row.state }}</span>
                     </sc-for>
                   </div>
                   <div style="border:1px solid var(--dim, #545454);padding:.3em .6em;">
@@ -798,6 +798,7 @@ var L=Object.defineProperty;var M=(i,a,t)=>a in i?L(i,a,{enumerable:!0,configura
 <h2 id="repo">РЕПОЗИТОРИИ — ОТКРЫТЫЙ КОД</h2>
 <p>Переиспользуемые части наших решений мы публикуем в открытом доступе. Группа: <a href="https://gitlab.com/codelot">gitlab.com/codelot</a></p>
 <ul>
+  <li><a href="https://github.com/yurievyuri/website-editorial-rules">website-editorial-rules — правила текстов для сайтов и плагин для Claude Code</a> (ОТКРЫТ)</li>
   <li>agent-runtime — цикл вызова инструментов с ограничениями (СКОРО)</li>
   <li>rag-kit — конвейер поиска и оценка качества (СКОРО)</li>
   <li>bitrix-connect — клиент API и вебхуки Bitrix24 (СКОРО)</li>
@@ -846,7 +847,7 @@ var L=Object.defineProperty;var M=(i,a,t)=>a in i?L(i,a,{enumerable:!0,configura
   <tr><th scope="row">ЧАСЫ</th><td>Пн–Пт 09:00–18:00 GMT</td></tr>
 </table>
 <p>Опишите задачу простым текстом. Ответим в течение рабочего дня.</p>
-<footer class="doc-foot">Codelot · Обновлено: <time datetime="2026-12-22">22 декабря 2026 г.</time></footer>
+<footer class="doc-foot">Codelot · Обновлено: <time datetime="2026-12-29">29 декабря 2026 г.</time></footer>
 </main>
 <!-- /gen:main -->
 <script>

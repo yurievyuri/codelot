@@ -288,6 +288,11 @@ export default {
     },
     "rows": [
       {
+        "name": "website-editorial-rules — règles éditoriales pour les textes web et plugin Claude Code",
+        "state": "PUBLIC",
+        "url": "https://github.com/yurievyuri/website-editorial-rules"
+      },
+      {
         "name": "agent-runtime — boucle d'appel d'outils avec garde-fous",
         "state": "BIENTÔT"
       },

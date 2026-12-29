@@ -52,4 +52,5 @@ Send a brief in plain text. We reply within one working day. The e-mail address 
 
 ## Optional
 
-- [GitLab](https://gitlab.com/codelot): open-source repositories, not published yet
+- [website-editorial-rules](https://github.com/yurievyuri/website-editorial-rules): editorial rules for website texts and a Claude Code plugin
+- [GitLab](https://gitlab.com/codelot): more open-source repositories, not published yet

@@ -4,7 +4,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const U = 'https://codelot.uk';
-const UPDATED = '2026-12-22'; // bump when the texts change
+const UPDATED = '2026-12-29'; // bump when the texts change
 const GITLAB = 'https://gitlab.com/codelot';
 const LOCALES = { en: 'en_GB', ru: 'ru_RU', de: 'de_DE', fr: 'fr_FR', es: 'es_ES', it: 'it_IT', pt: 'pt_PT' };
 const LANGS = Object.keys(LOCALES);
@@ -133,7 +133,9 @@ ${v.groups.map((g) => `<section>\n<h3>${esc(g.title)}</h3>\n${ul(g.lines)}\n</se
 </div>
 <h2 id="repo">${esc(title.repo)}</h2>
 <p>${esc(t.repo.intro)} <a href="${GITLAB}">${esc(t.repo.link)}</a></p>
-${ul(t.repo.rows.map((r) => `${r.name} (${r.state})`))}
+<ul>
+${t.repo.rows.map((r) => `  <li>${r.url ? `<a href="${r.url}">${esc(r.name)}</a>` : esc(r.name)} (${esc(r.state)})</li>`).join('\n')}
+</ul>
 ${note(t, t.repo.note)}
 <h2 id="start">${esc(title.start)}</h2>
 <ol>
@@ -215,7 +217,8 @@ ${pages}
 
 ## Optional
 
-- [GitLab](${GITLAB}): open-source repositories, not published yet
+${list(t.repo.rows.filter((r) => r.url).map((r) => `[${r.name.split(' — ')[0]}](${r.url}): ${r.name.split(' — ')[1]}`))}
+- [GitLab](${GITLAB}): more open-source repositories, not published yet
 `);
 out('llms-full.txt', `${intro}
 Source: ${U}/ · Updated: ${UPDATED}
@@ -242,7 +245,7 @@ ${en.groups.map((g) => `### ${g.title}\n\n${list(g.lines)}`).join('\n\n')}
 
 ${t.repo.intro} ${GITLAB}
 
-${list(t.repo.rows.map((r) => `${r.name} (${r.state.toLowerCase()})`))}
+${list(t.repo.rows.map((r) => `${r.name} (${r.state.toLowerCase()})${r.url ? `: ${r.url}` : ''}`))}
 
 ${cap(t.repo.note)}
 

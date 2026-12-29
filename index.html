@@ -133,7 +133,7 @@
    "name": "Codelot: AI systems, cloud infrastructure, business apps and CRM",
    "description": "AI systems, cloud infrastructure, business apps and CRM. Every AI pilot ships with a plan for production. No demos that die.",
    "inLanguage": "en",
-   "dateModified": "2026-12-22",
+   "dateModified": "2026-12-29",
    "isPartOf": {
     "@id": "https://codelot.uk/#website"
    },
@@ -573,7 +573,7 @@
                   </div>
                   <div style="display:grid;grid-template-columns:1fr 5.5em;gap:.3em .8em;">
                     <sc-for list="{{ t.repo.rows }}" as="row" hint-placeholder-count="4">
-                      <span>{{ row.name }}</span><span style="color:var(--dim, #545454);">{{ row.state }}</span>
+                      <span>{{ row.name }} <sc-if value="{{ row.url }}" hint-placeholder-val="{{ false }}"><a href="{{ row.url }}" target="_blank" rel="noreferrer">GitHub</a></sc-if></span><span style="color:var(--dim, #545454);">{{ row.state }}</span>
                     </sc-for>
                   </div>
                   <div style="border:1px solid var(--dim, #545454);padding:.3em .6em;">
@@ -797,6 +797,7 @@ var L=Object.defineProperty;var M=(i,a,t)=>a in i?L(i,a,{enumerable:!0,configura
 <h2 id="repo">REPOSITORIES — OPEN SOURCE</h2>
 <p>Reusable pieces of our work are published as open source. Group: <a href="https://gitlab.com/codelot">gitlab.com/codelot</a></p>
 <ul>
+  <li><a href="https://github.com/yurievyuri/website-editorial-rules">website-editorial-rules — editorial rules for website texts and a Claude Code plugin</a> (LIVE)</li>
   <li>agent-runtime — tool-calling loop with guardrails (SOON)</li>
   <li>rag-kit — retrieval pipeline and evaluation harness (SOON)</li>
   <li>bitrix-connect — Bitrix24 API client and webhooks (SOON)</li>
@@ -845,7 +846,7 @@ var L=Object.defineProperty;var M=(i,a,t)=>a in i?L(i,a,{enumerable:!0,configura
   <tr><th scope="row">HOURS</th><td>Mon–Fri 09:00–18:00 GMT</td></tr>
 </table>
 <p>Send a brief in plain text. We reply within one working day.</p>
-<footer class="doc-foot">Codelot · Updated: <time datetime="2026-12-22">22 December 2026</time></footer>
+<footer class="doc-foot">Codelot · Updated: <time datetime="2026-12-29">29 December 2026</time></footer>
 </main>
 <!-- /gen:main -->
 <script>
